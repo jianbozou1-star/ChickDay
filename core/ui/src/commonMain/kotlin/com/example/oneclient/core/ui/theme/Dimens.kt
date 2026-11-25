@@ -24,6 +24,10 @@ object Dimens {
     val cardElevation: Dp = 2.dp
     val selectionPanelWidth: Dp = 460.dp
     val selectionArrowSize: Dp = 15.dp
+    val appointmentWheelRowHeight: Dp = 48.dp
+    val appointmentWheelSelectionRadius: Dp = 8.dp
+    const val appointmentWheelVisibleRows: Int = 3
+    const val appointmentDateWheelWeight: Float = 2f
     const val selectionPanelWidthFraction: Float = 0.94f
     const val descriptionMinLines: Int = 4
 }

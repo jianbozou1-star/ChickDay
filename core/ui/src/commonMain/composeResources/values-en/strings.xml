@@ -45,8 +45,9 @@
     <string name="publish_demo_expert_b">Demo expert B</string>
     <string name="publish_immediate">As soon as possible</string>
     <string name="selection_close">Close</string>
-    <string name="selection_date">Back to date</string>
-    <string name="selection_time">Choose time</string>
+    <string name="selection_date">Date</string>
+    <string name="selection_hour">Hour</string>
+    <string name="selection_minute">Minute</string>
     <string name="selection_confirm">Confirm</string>
     <string name="publish_description">Description</string>
     <string name="publish_description_hint">Describe the vehicle issue and service request</string>

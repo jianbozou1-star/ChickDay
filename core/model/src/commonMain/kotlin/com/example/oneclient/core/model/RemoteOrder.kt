@@ -55,4 +55,9 @@ object RemoteOrderDefaults {
     const val vinMinLength = 11
     const val vinMaxLength = 17
     const val descriptionMaxLength = 1000
+
+    private const val appointmentMinuteInterval = 15
+    val appointmentYears: IntRange = 1900..2100
+    val appointmentHours: IntRange = 0..23
+    val appointmentMinutes: IntProgression = 0..59 step appointmentMinuteInterval
 }
