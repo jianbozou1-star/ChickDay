@@ -8,4 +8,12 @@
 
 页面与状态位于 `feature/home/src/commonMain`，模型和 Repository 位于 `core/model`、`core/data`，中英文资源和尺寸集中在 `core/ui`。表单沿用参考渠道的 VIN 最小/最大长度及描述上限。
 
-本阶段不接入真实订单 API、连接号、自动 VIN 识别、服务分类和专家目录。表单服务选项为演示数据，本地订单只保留到应用进程结束；iOS 工程接入是独立工作。
+表单服务选项为演示数据，本地订单只保留到应用进程结束；连接号、自动 VIN 识别、服务分类、专家目录和 iOS 工程尚未接入。
+
+## Android 登录与订单查询
+
+- [x] 公共层提供 `LoginSessionProvider` 和只读 `TopRemoteOrdersApi`。
+- [x] Android 提供 `MmkvLoginSessionProvider` 和 `AndroidTopRemoteOrdersApi`，按参考工程的 `POST doi/order/demand/order/page` 处理订单列表查询。
+- [ ] 宿主确认 MMKV 会话格式和 LMS 鉴权契约，再将真实订单查询接入首页和订单列表。
+
+参考工程通过 LMS SDK 获取当前会话，并通过 LMS 的 `HttpProxy` 发送请求。Android 适配器要求宿主传入已初始化、经授权访问的 MMKV 实例以及两个字符串字段的键名；若会话存为单个对象，应按宿主约定另写适配器。请求端还需可信 HTTPS 服务地址和宿主的鉴权头生成方式。当前 UI 继续使用内存订单，不会自动读取其他应用的存储或发送真实请求。

@@ -39,6 +39,8 @@ kotlin {
             implementation(libs.kotlin.test)
         }
         androidMain.dependencies {
+            api(libs.tencent.mmkv)
+            implementation(libs.kotlinx.coroutinesCore)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
         }
