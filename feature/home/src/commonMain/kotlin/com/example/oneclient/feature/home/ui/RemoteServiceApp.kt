@@ -22,8 +22,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -52,12 +50,6 @@ import com.example.oneclient.core.ui.res.*
 import com.example.oneclient.core.ui.theme.Dimens
 import com.example.oneclient.feature.home.RemoteServiceViewModel
 
-private enum class RemoteScreen {
-    HOME,
-    PUBLISH,
-    ORDERS,
-}
-
 private enum class OrderFilter {
     ALL,
     WAITING,
@@ -67,26 +59,35 @@ private enum class OrderFilter {
 }
 
 @Composable
-fun RemoteServiceApp(viewModel: RemoteServiceViewModel) {
-    var screen by remember { mutableStateOf(RemoteScreen.HOME) }
+fun RemoteServiceApp(viewModel: RemoteServiceViewModel, systemBackHandler: SystemBackHandler) {
+    val router = remember { RemoteRouter() }
     val orders by viewModel.orders.collectAsState()
+    systemBackHandler(router.canGoBack, router::goBack)
 
-    when (screen) {
+    when (router.screen) {
         RemoteScreen.HOME -> VirtualCHomeScreen(
             orders = orders,
-            onPublish = { screen = RemoteScreen.PUBLISH },
-            onOrders = { screen = RemoteScreen.ORDERS },
+            onPublish = { router.navigate(RemoteScreen.PUBLISH) },
+            onOrders = { router.navigate(RemoteScreen.ORDERS) },
         )
 
-        RemoteScreen.PUBLISH -> PublishOrderScreen(
-            onBack = { screen = RemoteScreen.HOME },
-            onSubmitted = { screen = RemoteScreen.ORDERS },
+        RemoteScreen.PUBLISH, RemoteScreen.REVIEW -> PublishOrderScreen(
+            reviewing = router.screen == RemoteScreen.REVIEW,
+            picker = router.overlay as? RemoteOverlay.PublishPicker,
+            onOpenPicker = router::showOverlay,
+            onDismissPicker = router::dismissOverlay,
+            onBack = router::goBack,
+            onReview = { router.navigate(RemoteScreen.REVIEW) },
+            onSubmitted = router::finishPublishing,
             onPublish = viewModel::publishOrder,
         )
 
         RemoteScreen.ORDERS -> OrderListScreen(
             orders = orders,
-            onBack = { screen = RemoteScreen.HOME },
+            pendingCancellation = (router.overlay as? RemoteOverlay.CancelOrder)?.orderNo,
+            onRequestCancellation = { router.showOverlay(RemoteOverlay.CancelOrder(it)) },
+            onDismissCancellation = router::dismissOverlay,
+            onBack = router::goBack,
             onCancel = viewModel::cancelOrder,
         )
     }
@@ -94,17 +95,21 @@ fun RemoteServiceApp(viewModel: RemoteServiceViewModel) {
 
 @Composable
 private fun PublishOrderScreen(
+    reviewing: Boolean,
+    picker: RemoteOverlay.PublishPicker?,
+    onOpenPicker: (RemoteOverlay.PublishPicker) -> Unit,
+    onDismissPicker: () -> Unit,
     onBack: () -> Unit,
+    onReview: () -> Unit,
     onSubmitted: () -> Unit,
     onPublish: (PublishOrderDraft) -> Boolean,
 ) {
     var draft by remember { mutableStateOf(PublishOrderDraft()) }
-    var reviewing by remember { mutableStateOf(false) }
-    var serviceMenuExpanded by remember { mutableStateOf(false) }
+    var appointment by remember { mutableStateOf<PublishAppointment?>(null) }
     if (reviewing) {
         ReviewOrderScreen(
             draft = draft,
-            onBack = { reviewing = false },
+            onBack = onBack,
             onConfirm = { if (onPublish(draft)) onSubmitted() },
         )
         return
@@ -167,44 +172,14 @@ private fun PublishOrderScreen(
                 label = { Text(resString(Res.string.publish_contact)) },
                 singleLine = true,
             )
-            SectionTitle(resString(Res.string.publish_service_type))
-            Box {
-                OutlinedButton(
-                    modifier = Modifier.fillMaxWidth(),
-                    onClick = { serviceMenuExpanded = true },
-                ) {
-                    Text(draft.serviceType?.let { serviceTypeText(it) } ?: resString(Res.string.publish_select_service))
-                }
-                DropdownMenu(
-                    expanded = serviceMenuExpanded,
-                    onDismissRequest = { serviceMenuExpanded = false },
-                ) {
-                    RemoteServiceType.entries.forEach { serviceType ->
-                        DropdownMenuItem(
-                            text = { Text(serviceTypeText(serviceType)) },
-                            onClick = {
-                                draft = draft.copy(serviceType = serviceType)
-                                serviceMenuExpanded = false
-                            },
-                        )
-                    }
-                }
-            }
-            OutlinedTextField(
-                value = draft.expertName,
-                onValueChange = { draft = draft.copy(expertName = it) },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text(resString(Res.string.publish_expert)) },
-                placeholder = { Text(resString(Res.string.publish_expert_hint)) },
-                singleLine = true,
-            )
-            OutlinedTextField(
-                value = draft.expectedServiceTime,
-                onValueChange = { draft = draft.copy(expectedServiceTime = it) },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text(resString(Res.string.order_service_time)) },
-                placeholder = { Text(resString(Res.string.publish_immediate)) },
-                singleLine = true,
+            PublishOrderSelections(
+                draft = draft,
+                appointment = appointment,
+                picker = picker,
+                onOpenPicker = onOpenPicker,
+                onDismissPicker = onDismissPicker,
+                onChange = { draft = it },
+                onAppointmentChange = { appointment = it },
             )
 
             SectionTitle(resString(Res.string.publish_description))
@@ -223,7 +198,7 @@ private fun PublishOrderScreen(
                     .fillMaxWidth()
                     .heightIn(min = Dimens.primaryButtonHeight),
                 enabled = draft.canReview,
-                onClick = { reviewing = true },
+                onClick = onReview,
             ) {
                 Text(resString(Res.string.publish_review))
             }
@@ -293,12 +268,14 @@ private fun SectionTitle(title: String) {
 @Composable
 private fun OrderListScreen(
     orders: List<RemoteOrder>,
+    pendingCancellation: String?,
+    onRequestCancellation: (String) -> Unit,
+    onDismissCancellation: () -> Unit,
     onBack: () -> Unit,
     onCancel: (String) -> Unit,
 ) {
     var filter by remember { mutableStateOf(OrderFilter.ALL) }
     var query by remember { mutableStateOf(String()) }
-    var pendingCancellation by remember { mutableStateOf<String?>(null) }
     val normalizedQuery = query.trim()
     val visibleOrders = orders.filter { order ->
         val matchesFilter = when (filter) {
@@ -360,7 +337,7 @@ private fun OrderListScreen(
                     verticalArrangement = Arrangement.spacedBy(Dimens.spaceMd),
                 ) {
                     items(visibleOrders, key = { it.orderNo }) { order ->
-                        OrderSummaryCard(order = order, onCancel = { pendingCancellation = it })
+                        OrderSummaryCard(order = order, onCancel = onRequestCancellation)
                     }
                 }
             }
@@ -368,17 +345,17 @@ private fun OrderListScreen(
     }
     pendingCancellation?.let { orderNo ->
         AlertDialog(
-            onDismissRequest = { pendingCancellation = null },
+            onDismissRequest = onDismissCancellation,
             title = { Text(resString(Res.string.order_cancel)) },
             text = { Text(resString(Res.string.order_confirm_cancel, orderNo)) },
             confirmButton = {
                 TextButton(onClick = {
                     onCancel(orderNo)
-                    pendingCancellation = null
+                    onDismissCancellation()
                 }) { Text(resString(Res.string.order_cancel)) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingCancellation = null }) {
+                TextButton(onClick = onDismissCancellation) {
                     Text(resString(Res.string.remote_back))
                 }
             },
@@ -446,15 +423,15 @@ internal fun vehicleName(brand: String, model: String, year: String): String =
     listOf(brand, model, year).filter(String::isNotBlank).joinToString(" ")
 
 @Composable
-private fun serviceTimeText(value: String): String =
+internal fun serviceTimeText(value: String): String =
     if (value.isBlank()) resString(Res.string.publish_immediate) else value
 
 @Composable
-private fun serviceExpertText(value: String): String =
+internal fun serviceExpertText(value: String): String =
     if (value.isBlank()) resString(Res.string.publish_unassigned_expert) else value
 
 @Composable
-private fun serviceTypeText(serviceType: RemoteServiceType): String = resString(
+internal fun serviceTypeText(serviceType: RemoteServiceType): String = resString(
     when (serviceType) {
         RemoteServiceType.DIAGNOSIS -> Res.string.service_diagnosis
         RemoteServiceType.PROGRAMMING -> Res.string.service_programming

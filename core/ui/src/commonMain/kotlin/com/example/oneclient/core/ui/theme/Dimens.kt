@@ -22,6 +22,9 @@ object Dimens {
     val primaryButtonHeight: Dp = 52.dp
     val yearFieldWidth: Dp = 112.dp
     val cardElevation: Dp = 2.dp
+    val selectionPanelWidth: Dp = 460.dp
+    val selectionArrowSize: Dp = 15.dp
+    const val selectionPanelWidthFraction: Float = 0.94f
     const val descriptionMinLines: Int = 4
 }
 

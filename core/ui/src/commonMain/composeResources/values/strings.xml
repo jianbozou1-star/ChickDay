@@ -41,7 +41,13 @@
     <string name="publish_expert">服务专家</string>
     <string name="publish_expert_hint">选填</string>
     <string name="publish_unassigned_expert">未指定专家</string>
+    <string name="publish_demo_expert_a">演示专家 A</string>
+    <string name="publish_demo_expert_b">演示专家 B</string>
     <string name="publish_immediate">尽快服务</string>
+    <string name="selection_close">关闭</string>
+    <string name="selection_date">返回选日期</string>
+    <string name="selection_time">选择时刻</string>
+    <string name="selection_confirm">确认</string>
     <string name="publish_description">服务描述</string>
     <string name="publish_description_hint">请描述车辆故障和服务需求</string>
     <string name="publish_review">确认订单</string>
