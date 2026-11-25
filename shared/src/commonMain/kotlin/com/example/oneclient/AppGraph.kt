@@ -1,7 +1,9 @@
 package com.example.oneclient
 
 import com.example.oneclient.core.data.AppPrefs
+import com.example.oneclient.core.data.InMemoryOrderRepository
 import com.example.oneclient.core.data.KeyValueStorage
+import com.example.oneclient.core.data.OrderRepository
 
 /**
  * 平台存储工厂（expect/actual）：唯一允许感知平台实现的地方，集中在 shared。
@@ -18,4 +20,5 @@ expect fun createKeyValueStorage(): KeyValueStorage
 object AppGraph {
     val storage: KeyValueStorage by lazy { createKeyValueStorage() }
     val prefs: AppPrefs by lazy { AppPrefs(storage) }
+    val orders: OrderRepository by lazy { InMemoryOrderRepository() }
 }

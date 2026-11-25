@@ -1,12 +1,21 @@
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
+    alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     id("kmp.library")
 }
 
-// 业务 feature 模块：纯 commonMain，面向 core 层接口编程，零平台代码。
+// 首页 UI 位于 commonMain，仅安全区适配由平台源集提供。
 kotlin {
+    android {
+        namespace = "com.example.oneclient.feature.home"
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        minSdk = libs.versions.android.minSdk.get().toInt()
+        compilerOptions {
+            jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
+        }
+    }
     sourceSets {
         commonMain.dependencies {
             api(project(":core:model"))

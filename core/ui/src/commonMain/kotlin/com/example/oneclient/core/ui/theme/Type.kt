@@ -1,8 +1,19 @@
 package com.example.oneclient.core.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
+
+object VirtualCHomeTypography {
+    val title = TextStyle(fontSize = 30.sp, fontWeight = FontWeight.Bold)
+    val heading = TextStyle(fontSize = 28.sp)
+    val publish = TextStyle(fontSize = 26.sp)
+    val label = TextStyle(fontSize = 24.sp)
+    val detail = TextStyle(fontSize = 22.sp)
+    val emphasis = TextStyle(fontSize = 32.sp, fontWeight = FontWeight.Bold)
+}
 
 /**
  * 全局字体样式：唯一定义处。页面排版一律走 MaterialTheme.typography，

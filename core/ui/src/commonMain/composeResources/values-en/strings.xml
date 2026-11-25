@@ -12,4 +12,58 @@
 
     <!-- Preview fixtures (IDE @Preview fallback only) -->
     <string name="preview_platform">Desktop (Java 21)</string>
+
+    <string name="top_remote_title">TopRemote</string>
+    <string name="remote_back">Back</string>
+    <string name="home_connection_title">Connection code</string>
+    <string name="home_connection_hint">An expert can use this code to start a remote session</string>
+    <string name="home_connection_unavailable">Connection code unavailable</string>
+    <string name="home_publish_order">Publish order</string>
+    <string name="home_latest_order">Open orders</string>
+    <string name="home_empty_order">No open orders</string>
+    <string name="virtual_c_home_title">Remote Diagnostics</string>
+    <string name="virtual_c_reload_connection">Refresh connection code</string>
+    <string name="virtual_c_step_one">1. OBD-II Diagnostic Cable</string>
+    <string name="virtual_c_step_two">2. ONE VCI Pro</string>
+    <string name="virtual_c_step_three">3. USB-A to Ethernet Adapter</string>
+    <string name="virtual_c_step_four">4. ONE Pro Diagnostic Tablet</string>
+    <string name="virtual_c_step_five">5. Ethernet Cable</string>
+
+    <string name="publish_vehicle_info">Vehicle information</string>
+    <string name="publish_vin">VIN</string>
+    <string name="publish_vin_hint">Enter the vehicle VIN</string>
+    <string name="publish_brand">Brand</string>
+    <string name="publish_model">Model</string>
+    <string name="publish_vehicle_year">Year</string>
+    <string name="publish_contact">Contact name</string>
+    <string name="publish_service_type">Service</string>
+    <string name="publish_select_service">Select a service</string>
+    <string name="publish_expert">Expert</string>
+    <string name="publish_expert_hint">Optional</string>
+    <string name="publish_unassigned_expert">No expert selected</string>
+    <string name="publish_immediate">As soon as possible</string>
+    <string name="publish_description">Description</string>
+    <string name="publish_description_hint">Describe the vehicle issue and service request</string>
+    <string name="publish_review">Review order</string>
+    <string name="publish_local_only">This demo order will not be sent to an expert.</string>
+    <string name="publish_submit">Publish</string>
+    <string name="input_counter">%1$d / %2$d</string>
+    <string name="service_diagnosis">Remote diagnosis</string>
+    <string name="service_programming">ECU programming</string>
+    <string name="service_analysis">Fault analysis</string>
+
+    <string name="order_list_title">My orders</string>
+    <string name="order_all">All</string>
+    <string name="order_active">Awaiting or in service</string>
+    <string name="order_waiting_expert">Awaiting expert</string>
+    <string name="order_waiting_service">Awaiting service</string>
+    <string name="order_in_service">In service</string>
+    <string name="order_completed">Completed</string>
+    <string name="order_cancelled">Canceled</string>
+    <string name="order_no">Order no.</string>
+    <string name="order_search">Search order number, VIN, or vehicle</string>
+    <string name="order_service_time">Requested service time</string>
+    <string name="order_cancel">Cancel order</string>
+    <string name="order_confirm_cancel">Cancel order %1$s?</string>
+    <string name="order_empty">No matching orders</string>
 </resources>

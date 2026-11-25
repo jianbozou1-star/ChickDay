@@ -12,4 +12,58 @@
 
     <!-- 预览夹具文案（仅 IDE @Preview 回退用） -->
     <string name="preview_platform">Desktop (Java 21)</string>
+
+    <string name="top_remote_title">TopRemote</string>
+    <string name="remote_back">返回</string>
+    <string name="home_connection_title">连接号</string>
+    <string name="home_connection_hint">专家可通过连接号发起远程通讯</string>
+    <string name="home_connection_unavailable">连接号暂不可用</string>
+    <string name="home_publish_order">发布订单</string>
+    <string name="home_latest_order">待完成订单</string>
+    <string name="home_empty_order">暂无待完成订单</string>
+    <string name="virtual_c_home_title">远程诊断</string>
+    <string name="virtual_c_reload_connection">刷新连接号</string>
+    <string name="virtual_c_step_one">1. OBD-II 诊断线</string>
+    <string name="virtual_c_step_two">2. ONE VCI Pro</string>
+    <string name="virtual_c_step_three">3. USB-A 转以太网适配器</string>
+    <string name="virtual_c_step_four">4. ONE Pro 诊断平板</string>
+    <string name="virtual_c_step_five">5. 以太网线</string>
+
+    <string name="publish_vehicle_info">车辆信息</string>
+    <string name="publish_vin">VIN 码</string>
+    <string name="publish_vin_hint">请输入车辆 VIN 码</string>
+    <string name="publish_brand">品牌</string>
+    <string name="publish_model">型号</string>
+    <string name="publish_vehicle_year">年份</string>
+    <string name="publish_contact">联系人</string>
+    <string name="publish_service_type">服务项目</string>
+    <string name="publish_select_service">请选择服务项目</string>
+    <string name="publish_expert">服务专家</string>
+    <string name="publish_expert_hint">选填</string>
+    <string name="publish_unassigned_expert">未指定专家</string>
+    <string name="publish_immediate">尽快服务</string>
+    <string name="publish_description">服务描述</string>
+    <string name="publish_description_hint">请描述车辆故障和服务需求</string>
+    <string name="publish_review">确认订单</string>
+    <string name="publish_local_only">本地演示订单，不会发送给专家。</string>
+    <string name="publish_submit">发布</string>
+    <string name="input_counter">%1$d / %2$d</string>
+    <string name="service_diagnosis">远程诊断</string>
+    <string name="service_programming">ECU 编程</string>
+    <string name="service_analysis">故障分析</string>
+
+    <string name="order_list_title">我的订单</string>
+    <string name="order_all">全部</string>
+    <string name="order_active">待服务 / 服务中</string>
+    <string name="order_waiting_expert">待接单</string>
+    <string name="order_waiting_service">待服务</string>
+    <string name="order_in_service">服务中</string>
+    <string name="order_completed">已完成</string>
+    <string name="order_cancelled">已取消</string>
+    <string name="order_no">订单号</string>
+    <string name="order_search">搜索订单号、VIN 或车型</string>
+    <string name="order_service_time">期望服务时间</string>
+    <string name="order_cancel">取消订单</string>
+    <string name="order_confirm_cancel">确认取消订单 %1$s？</string>
+    <string name="order_empty">暂无符合条件的订单</string>
 </resources>

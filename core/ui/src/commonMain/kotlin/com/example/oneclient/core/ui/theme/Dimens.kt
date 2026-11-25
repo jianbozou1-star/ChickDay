@@ -13,7 +13,33 @@ object Dimens {
     val spaceSm: Dp = 8.dp
     val spaceMd: Dp = 16.dp
     val spaceLg: Dp = 32.dp
+    val screenPadding: Dp = 20.dp
+    val fieldSpacing: Dp = 12.dp
 
     // 组件尺寸
     val logoSize: Dp = 96.dp
+    val cardRadius: Dp = 12.dp
+    val primaryButtonHeight: Dp = 52.dp
+    val yearFieldWidth: Dp = 112.dp
+    val cardElevation: Dp = 2.dp
+    const val descriptionMinLines: Int = 4
+}
+
+/** Virtual C 首页布局尺寸。 */
+object VirtualCHomeDimens {
+    val splitMinWidth = 600.dp
+    val panePadding = 40.dp
+    val compactPanePadding = 20.dp
+    val paneRadius = 5.dp
+    val publishRadius = 6.dp
+    val publishHeight = 72.dp
+    val titleHeight = 56.dp
+    val connectionRowHeight = 66.dp
+    val diagramHeight = 376.dp
+    val reloadSize = 40.dp
+    val emptyImageSize = 128.dp
+    val moreIconSize = 15.dp
+    val orderRowPadding = 18.dp
+    val dividerHeight = 1.dp
+    const val diagramAspectRatio = 1360f / 752f
 }
