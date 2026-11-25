@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <!-- App common -->
+    <string name="app_name">OneClient</string>
+    <string name="cd_logo">App icon</string>
+
+    <!-- Home -->
+    <string name="home_platform">Platform: %1$s</string>
+    <string name="home_count">Count: %1$d</string>
+    <string name="home_action_increment">Tap to +1</string>
+    <string name="home_persist_hint">Count is persisted and survives app restarts</string>
+
+    <!-- Preview fixtures (IDE @Preview fallback only) -->
+    <string name="preview_platform">Desktop (Java 21)</string>
+</resources>

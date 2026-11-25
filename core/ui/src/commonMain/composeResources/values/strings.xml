@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <!-- 应用通用 -->
+    <string name="app_name">OneClient</string>
+    <string name="cd_logo">应用图标</string>
+
+    <!-- 首页 -->
+    <string name="home_platform">运行平台：%1$s</string>
+    <string name="home_count">计数：%1$d</string>
+    <string name="home_action_increment">点我 +1</string>
+    <string name="home_persist_hint">计数已持久化，重启应用不会丢失</string>
+
+    <!-- 预览夹具文案（仅 IDE @Preview 回退用） -->
+    <string name="preview_platform">Desktop (Java 21)</string>
+</resources>
