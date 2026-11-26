@@ -32,21 +32,43 @@ object Dimens {
     const val descriptionMinLines: Int = 4
 }
 
+interface VirtualCHomeDimensSpec {
+    val splitMinWidth: Dp
+    val panePadding: Dp
+    val compactPanePadding: Dp
+    val paneRadius: Dp
+    val publishRadius: Dp
+    val publishHeight: Dp
+    val titleHeight: Dp
+    val connectionRowHeight: Dp
+    val diagramHeight: Dp
+    val reloadSize: Dp
+    val emptyImageSize: Dp
+    val moreIconSize: Dp
+    val orderRowPadding: Dp
+    val dividerHeight: Dp
+    val diagramAspectRatio: Float
+}
+
 /** Virtual C 首页布局尺寸。 */
-object VirtualCHomeDimens {
-    val splitMinWidth = 600.dp
-    val panePadding = 40.dp
-    val compactPanePadding = 20.dp
-    val paneRadius = 5.dp
-    val publishRadius = 6.dp
-    val publishHeight = 72.dp
-    val titleHeight = 56.dp
-    val connectionRowHeight = 66.dp
-    val diagramHeight = 376.dp
-    val reloadSize = 40.dp
-    val emptyImageSize = 128.dp
-    val moreIconSize = 15.dp
-    val orderRowPadding = 18.dp
-    val dividerHeight = 1.dp
-    const val diagramAspectRatio = 1360f / 752f
+object VirtualCHomeDimens : VirtualCHomeDimensSpec {
+    override val splitMinWidth = 600.dp
+    /** 最小宽度不超过该值时使用 6 寸首页字号。 */
+    val sixInchTypographyMaxSmallestWidth = 600.dp
+    /** 最小宽度不超过该值时使用 8 寸首页字号，对应 Android 的 sw<N>dp 思路。 */
+    val eightInchTypographyMaxSmallestWidth = 800.dp
+    override val panePadding = 40.dp
+    override val compactPanePadding = 20.dp
+    override val paneRadius = 5.dp
+    override val publishRadius = 6.dp
+    override val publishHeight = 72.dp
+    override val titleHeight = 56.dp
+    override val connectionRowHeight = 66.dp
+    override val diagramHeight = 376.dp
+    override val reloadSize = 40.dp
+    override val emptyImageSize = 128.dp
+    override val moreIconSize = 15.dp
+    override val orderRowPadding = 18.dp
+    override val dividerHeight = 1.dp
+    override val diagramAspectRatio = 1360f / 752f
 }

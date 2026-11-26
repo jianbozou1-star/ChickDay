@@ -41,9 +41,7 @@ import com.example.oneclient.core.model.RemoteOrderStatus
 import com.example.oneclient.core.ui.res.*
 import com.example.oneclient.core.ui.theme.Dimens
 import com.example.oneclient.core.ui.theme.VirtualCHomeColors as Colors
-import com.example.oneclient.core.ui.theme.VirtualCHomeDimens as Layout
-import com.example.oneclient.core.ui.theme.VirtualCHomeTypography as Type
-import org.jetbrains.compose.resources.painterResource
+import com.example.oneclient.core.ui.theme.LocalVirtualCHomeUiSpec
 
 private val connectionSteps = listOf(
     Res.string.virtual_c_step_one,
@@ -61,18 +59,20 @@ internal fun VirtualCHomeScreen(
     onOrders: () -> Unit,
     onReloadConnection: (() -> Unit)? = null,
 ) {
+    val uiSpec = LocalVirtualCHomeUiSpec.current
+    val layout = uiSpec.dimens
     val openOrders = orders.filter {
         it.status != RemoteOrderStatus.COMPLETED && it.status != RemoteOrderStatus.CANCELED
     }
     Box(Modifier.fillMaxSize().background(Colors.background)) {
         Image(
-            painter = painterResource(Res.drawable.topremote_home_background),
+            painter = uiSpec.assets.homeBackground,
             contentDescription = null,
             modifier = Modifier.matchParentSize(),
             contentScale = ContentScale.FillBounds,
         )
         BoxWithConstraints(Modifier.fillMaxSize().platformSafeDrawingPadding()) {
-            val meetsSplitWidth = maxWidth >= Layout.splitMinWidth
+            val meetsSplitWidth = maxWidth >= layout.splitMinWidth
             val wide = maxWidth > maxHeight && meetsSplitWidth
             val horizontalMargin = if (meetsSplitWidth) Dimens.spaceLg else Dimens.spaceMd
             Column(
@@ -80,10 +80,14 @@ internal fun VirtualCHomeScreen(
                 verticalArrangement = Arrangement.spacedBy(Dimens.spaceSm),
             ) {
                 Box(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = Layout.titleHeight),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = layout.titleHeight),
                     contentAlignment = Alignment.CenterStart,
                 ) {
-                    Text(resString(Res.string.virtual_c_home_title), style = Type.title, color = Colors.text)
+                    Text(
+                        resString(Res.string.virtual_c_home_title),
+                        style = uiSpec.typography.title,
+                        color = Colors.text,
+                    )
                 }
                 if (wide) {
                     Row(
@@ -91,7 +95,7 @@ internal fun VirtualCHomeScreen(
                         horizontalArrangement = Arrangement.spacedBy(Dimens.spaceSm),
                     ) {
                         HomePanel(Modifier.weight(1f).fillMaxHeight()) {
-                            Column(Modifier.fillMaxSize().padding(Layout.panePadding)) {
+                            Column(Modifier.fillMaxSize().padding(layout.panePadding)) {
                                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                                     ConnectionContent(onReloadConnection)
                                 }
@@ -99,11 +103,11 @@ internal fun VirtualCHomeScreen(
                             }
                         }
                         HomePanel(Modifier.weight(1f).fillMaxHeight()) {
-                            OrderPanel(openOrders, Layout.panePadding, scrollInside = true, onOrders = onOrders)
+                            OrderPanel(openOrders, layout.panePadding, scrollInside = true, onOrders = onOrders)
                         }
                     }
                 } else {
-                    val panePadding = if (meetsSplitWidth) Layout.panePadding else Layout.compactPanePadding
+                    val panePadding = if (meetsSplitWidth) layout.panePadding else layout.compactPanePadding
                     Column(
                         modifier = Modifier.fillMaxWidth().weight(1f)
                             .verticalScroll(rememberScrollState())
@@ -128,9 +132,10 @@ internal fun VirtualCHomeScreen(
 
 @Composable
 private fun HomePanel(modifier: Modifier, content: @Composable () -> Unit) {
+    val layout = LocalVirtualCHomeUiSpec.current.dimens
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(Layout.paneRadius),
+        shape = RoundedCornerShape(layout.paneRadius),
         color = Colors.panel,
         contentColor = Colors.text,
         content = content,
@@ -138,47 +143,52 @@ private fun HomePanel(modifier: Modifier, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun ConnectionContent(onReload: (() -> Unit)?) {
+private fun ConnectionContent(
+    onReload: (() -> Unit)?,
+) {
+    val uiSpec = LocalVirtualCHomeUiSpec.current
+    val typography = uiSpec.typography
+    val layout = uiSpec.dimens
     Column(Modifier.fillMaxWidth()) {
-        Text(resString(Res.string.home_connection_hint), style = Type.heading)
+        Text(resString(Res.string.home_connection_hint), style = typography.heading)
         Text(
             text = resString(Res.string.home_connection_title),
             modifier = Modifier.padding(top = Dimens.spaceMd),
-            style = Type.label,
+            style = typography.label,
             color = Colors.secondaryText,
         )
         Row(
-            modifier = Modifier.fillMaxWidth().heightIn(min = Layout.connectionRowHeight),
+            modifier = Modifier.fillMaxWidth().heightIn(min = layout.connectionRowHeight),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Dimens.spaceSm),
         ) {
             Text(
                 text = resString(Res.string.home_connection_unavailable),
                 modifier = Modifier.weight(1f, fill = false),
-                style = Type.emphasis,
+                style = typography.emphasis,
                 color = Colors.connectionCode,
             )
             IconButton(onClick = { onReload?.invoke() }, enabled = onReload != null) {
                 Image(
-                    painter = painterResource(Res.drawable.topremote_connection_reload),
+                    painter = uiSpec.assets.connectionReload,
                     contentDescription = resString(Res.string.virtual_c_reload_connection),
-                    modifier = Modifier.size(Layout.reloadSize),
+                    modifier = Modifier.size(layout.reloadSize),
                 )
             }
         }
         Image(
-            painter = painterResource(Res.drawable.topremote_connection_diagram),
+            painter = uiSpec.assets.connectionDiagram,
             contentDescription = null,
             modifier = Modifier.fillMaxWidth().padding(top = Dimens.spaceMd)
-                .heightIn(max = Layout.diagramHeight)
-                .aspectRatio(Layout.diagramAspectRatio),
+                .heightIn(max = layout.diagramHeight)
+                .aspectRatio(layout.diagramAspectRatio),
             contentScale = ContentScale.Fit,
         )
         connectionSteps.forEach { step ->
             Text(
                 text = resString(step),
                 modifier = Modifier.padding(top = Dimens.fieldSpacing),
-                style = Type.detail,
+                style = typography.detail,
                 color = Colors.secondaryText,
             )
         }
@@ -186,19 +196,32 @@ private fun ConnectionContent(onReload: (() -> Unit)?) {
 }
 
 @Composable
-private fun PublishButton(onPublish: () -> Unit, modifier: Modifier = Modifier) {
+private fun PublishButton(
+    onPublish: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val typography = LocalVirtualCHomeUiSpec.current.typography
+    val layout = LocalVirtualCHomeUiSpec.current.dimens
     Button(
         onClick = onPublish,
-        modifier = modifier.fillMaxWidth().heightIn(min = Layout.publishHeight),
-        shape = RoundedCornerShape(Layout.publishRadius),
+        modifier = modifier.fillMaxWidth().heightIn(min = layout.publishHeight),
+        shape = RoundedCornerShape(layout.publishRadius),
         colors = ButtonDefaults.buttonColors(containerColor = Colors.publish, contentColor = Colors.onPublish),
     ) {
-        Text(resString(Res.string.home_publish_order), style = Type.publish, textAlign = TextAlign.Center)
+        Text(resString(Res.string.home_publish_order), style = typography.publish, textAlign = TextAlign.Center)
     }
 }
 
 @Composable
-private fun OrderPanel(orders: List<RemoteOrder>, padding: Dp, scrollInside: Boolean, onOrders: () -> Unit) {
+private fun OrderPanel(
+    orders: List<RemoteOrder>,
+    padding: Dp,
+    scrollInside: Boolean,
+    onOrders: () -> Unit,
+) {
+    val uiSpec = LocalVirtualCHomeUiSpec.current
+    val typography = uiSpec.typography
+    val layout = uiSpec.dimens
     Column(Modifier.fillMaxWidth().padding(start = padding, top = padding, end = padding)) {
         Row(
             modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOrders)
@@ -206,12 +229,12 @@ private fun OrderPanel(orders: List<RemoteOrder>, padding: Dp, scrollInside: Boo
             horizontalArrangement = Arrangement.spacedBy(Dimens.spaceSm),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(resString(Res.string.home_latest_order), Modifier.weight(1f), style = Type.heading)
-            Text(resString(Res.string.order_all), style = Type.label, color = Colors.link)
+            Text(resString(Res.string.home_latest_order), Modifier.weight(1f), style = typography.heading)
+            Text(resString(Res.string.order_all), style = typography.label, color = Colors.link)
             Image(
-                painter = painterResource(Res.drawable.topremote_order_more),
+                painter = uiSpec.assets.orderMore,
                 contentDescription = null,
-                modifier = Modifier.size(Layout.moreIconSize),
+                modifier = Modifier.size(layout.moreIconSize),
             )
         }
         OrderDivider()
@@ -232,36 +255,51 @@ private fun OrderPanel(orders: List<RemoteOrder>, padding: Dp, scrollInside: Boo
 
 @Composable
 private fun OrderEmptyState() {
+    val uiSpec = LocalVirtualCHomeUiSpec.current
     Column(
         modifier = Modifier.padding(vertical = Dimens.spaceLg),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Dimens.spaceSm),
     ) {
         Image(
-            painter = painterResource(Res.drawable.topremote_order_empty),
+            painter = uiSpec.assets.orderEmpty,
             contentDescription = null,
-            modifier = Modifier.size(Layout.emptyImageSize),
+            modifier = Modifier.size(uiSpec.dimens.emptyImageSize),
         )
-        Text(resString(Res.string.home_empty_order), style = Type.detail, color = Colors.secondaryText)
+        Text(
+            resString(Res.string.home_empty_order),
+            style = uiSpec.typography.detail,
+            color = Colors.secondaryText,
+        )
     }
 }
 
 @Composable
 private fun OpenOrderRow(order: RemoteOrder) {
+    val uiSpec = LocalVirtualCHomeUiSpec.current
+    val layout = uiSpec.dimens
     Column(
-        modifier = Modifier.fillMaxWidth().padding(vertical = Layout.orderRowPadding),
+        modifier = Modifier.fillMaxWidth().padding(vertical = layout.orderRowPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.spaceXs),
     ) {
         Text(
             text = vehicleName(order.vehicleBrand, order.vehicleModel, order.vehicleYear),
-            style = Type.emphasis,
+            style = uiSpec.typography.emphasis,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
-        Text(orderStatusText(order.status), style = Type.detail, color = Colors.secondaryText)
+        Text(
+            orderStatusText(order.status),
+            style = uiSpec.typography.detail,
+            color = Colors.secondaryText,
+        )
     }
     OrderDivider()
 }
 
 @Composable
-private fun OrderDivider() = HorizontalDivider(thickness = Layout.dividerHeight, color = Colors.divider)
+private fun OrderDivider() =
+    HorizontalDivider(
+        thickness = LocalVirtualCHomeUiSpec.current.dimens.dividerHeight,
+        color = Colors.divider,
+    )

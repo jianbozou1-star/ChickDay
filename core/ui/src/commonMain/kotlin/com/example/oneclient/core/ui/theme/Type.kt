@@ -6,13 +6,42 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 
-object VirtualCHomeTypography {
-    val title = TextStyle(fontSize = 30.sp, fontWeight = FontWeight.Bold)
-    val heading = TextStyle(fontSize = 28.sp)
-    val publish = TextStyle(fontSize = 26.sp)
-    val label = TextStyle(fontSize = 24.sp)
-    val detail = TextStyle(fontSize = 22.sp)
-    val emphasis = TextStyle(fontSize = 32.sp, fontWeight = FontWeight.Bold)
+interface VirtualCHomeTypographySpec {
+    val title: TextStyle
+    val heading: TextStyle
+    val publish: TextStyle
+    val label: TextStyle
+    val detail: TextStyle
+    val emphasis: TextStyle
+}
+
+object VirtualCHomeTypography : VirtualCHomeTypographySpec {
+    override val title = TextStyle(fontSize = 30.sp, fontWeight = FontWeight.Bold)
+    override val heading = TextStyle(fontSize = 28.sp)
+    override val publish = TextStyle(fontSize = 26.sp)
+    override val label = TextStyle(fontSize = 24.sp)
+    override val detail = TextStyle(fontSize = 22.sp)
+    override val emphasis = TextStyle(fontSize = 32.sp, fontWeight = FontWeight.Bold)
+}
+
+/** 8 寸设备首页字号：title 20sp、heading 18.67sp、publish 17.33sp。 */
+object VirtualCHomeTypography8Inch : VirtualCHomeTypographySpec {
+    override val title = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold)
+    override val heading = TextStyle(fontSize = 18.67.sp)
+    override val publish = TextStyle(fontSize = 17.33.sp)
+    override val label = TextStyle(fontSize = 16.sp)
+    override val detail = TextStyle(fontSize = 14.67.sp)
+    override val emphasis = TextStyle(fontSize = 21.33.sp, fontWeight = FontWeight.Bold)
+}
+
+/** 6 寸设备首页字号：title 10sp、heading 9.33sp、publish 8.67sp。 */
+object VirtualCHomeTypography6Inch : VirtualCHomeTypographySpec {
+    override val title = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Bold)
+    override val heading = TextStyle(fontSize = 9.33.sp)
+    override val publish = TextStyle(fontSize = 8.67.sp)
+    override val label = TextStyle(fontSize = 8.sp)
+    override val detail = TextStyle(fontSize = 7.33.sp)
+    override val emphasis = TextStyle(fontSize = 10.67.sp, fontWeight = FontWeight.Bold)
 }
 
 /**

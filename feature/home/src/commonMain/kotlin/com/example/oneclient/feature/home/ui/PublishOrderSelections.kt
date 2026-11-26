@@ -34,7 +34,7 @@ import com.example.oneclient.core.model.PublishOrderDraft
 import com.example.oneclient.core.model.RemoteServiceType
 import com.example.oneclient.core.ui.res.*
 import com.example.oneclient.core.ui.theme.Dimens
-import org.jetbrains.compose.resources.painterResource
+import com.example.oneclient.core.ui.theme.LocalVirtualCHomeUiSpec
 
 @Composable
 internal fun PublishOrderSelections(
@@ -114,7 +114,7 @@ private fun SelectionField(label: String, value: String, onClick: () -> Unit) {
                 Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
             }
             Image(
-                painter = painterResource(Res.drawable.topremote_order_more),
+                painter = LocalVirtualCHomeUiSpec.current.assets.orderMore,
                 contentDescription = null,
                 modifier = Modifier.size(Dimens.selectionArrowSize),
             )
