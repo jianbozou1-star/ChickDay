@@ -9,6 +9,20 @@
     <string name="home_count">Count: %1$d</string>
     <string name="home_action_increment">Tap to +1</string>
     <string name="home_persist_hint">Count is persisted and survives app restarts</string>
+    <string name="demo_network_title">1. Network request</string>
+    <string name="demo_network_refresh">Request again</string>
+    <string name="demo_network_loading">Loading…</string>
+    <string name="demo_network_empty">No network data</string>
+    <string name="demo_network_error">Request failed: %1$s</string>
+    <string name="demo_image_title">2. Network image</string>
+    <string name="demo_database_title">3. SQLite database</string>
+    <string name="demo_database_hint">Enter a record</string>
+    <string name="demo_database_add">Write to database</string>
+    <string name="demo_database_empty">No database records</string>
+    <string name="demo_preferences_title">4. SharedPreferences key-value</string>
+    <string name="demo_preferences_hint">Enter a user name</string>
+    <string name="demo_preferences_save">Save key</string>
+    <string name="demo_preferences_saved">Saved user name: %1$s</string>
 
     <!-- Preview fixtures (IDE @Preview fallback only) -->
     <string name="preview_platform">Desktop (Java 21)</string>

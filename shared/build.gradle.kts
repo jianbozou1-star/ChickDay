@@ -27,7 +27,7 @@ kotlin {
             api(project(":core:model"))
             api(project(":core:data"))
             api(project(":core:ui"))
-            api(project(":feature:home"))
+            api(project(":feature:myTest"))
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)

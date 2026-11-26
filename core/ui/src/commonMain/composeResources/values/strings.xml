@@ -9,6 +9,20 @@
     <string name="home_count">计数：%1$d</string>
     <string name="home_action_increment">点我 +1</string>
     <string name="home_persist_hint">计数已持久化，重启应用不会丢失</string>
+    <string name="demo_network_title">1. 网络请求</string>
+    <string name="demo_network_refresh">重新请求</string>
+    <string name="demo_network_loading">请求中…</string>
+    <string name="demo_network_empty">暂无网络数据</string>
+    <string name="demo_network_error">请求失败：%1$s</string>
+    <string name="demo_image_title">2. 网络图片</string>
+    <string name="demo_database_title">3. SQLite 数据库</string>
+    <string name="demo_database_hint">输入一条记录</string>
+    <string name="demo_database_add">写入数据库</string>
+    <string name="demo_database_empty">暂无数据库记录</string>
+    <string name="demo_preferences_title">4. SharedPreferences 键值对</string>
+    <string name="demo_preferences_hint">输入用户名</string>
+    <string name="demo_preferences_save">保存键值</string>
+    <string name="demo_preferences_saved">当前保存的用户名：%1$s</string>
 
     <!-- 预览夹具文案（仅 IDE @Preview 回退用） -->
     <string name="preview_platform">Desktop (Java 21)</string>

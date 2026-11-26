@@ -15,6 +15,8 @@ object Dimens {
     val spaceLg: Dp = 32.dp
     val screenPadding: Dp = 20.dp
     val fieldSpacing: Dp = 12.dp
+    val demoImageHeight: Dp = 180.dp
+    val demoCardPadding: Dp = 12.dp
 
     // 组件尺寸
     val logoSize: Dp = 96.dp

@@ -1,6 +1,7 @@
 package com.example.oneclient
 
 import com.example.oneclient.core.data.AppPrefs
+import com.example.oneclient.core.data.ExampleRepository
 import com.example.oneclient.core.data.InMemoryOrderRepository
 import com.example.oneclient.core.data.KeyValueStorage
 import com.example.oneclient.core.data.OrderRepository
@@ -21,4 +22,5 @@ object AppGraph {
     val storage: KeyValueStorage by lazy { createKeyValueStorage() }
     val prefs: AppPrefs by lazy { AppPrefs(storage) }
     val orders: OrderRepository by lazy { InMemoryOrderRepository() }
+    val examples: ExampleRepository by lazy { createExampleRepository() }
 }
