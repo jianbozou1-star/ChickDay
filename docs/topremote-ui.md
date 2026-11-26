@@ -21,8 +21,8 @@
 
 ## KMP 基础能力示例
 
-- 网络请求：`DemoViewModel` 通过 `ExampleRepository` 请求 JSONPlaceholder 数据；Android 实现使用 `HttpURLConnection`，请求在协程 IO 调度器执行。
-- 网络图片：`NetworkImage` 使用平台实际加载器；Android 示例使用 `BitmapFactory`，图片地址集中在 `core:data`。
+- 网络请求：`DemoViewModel` 使用 Ktor Client 请求 JSONPlaceholder 数据；Android、Desktop、JS/Wasm 通过各自 Ktor engine 适配。
+- 网络图片：`TestHomeScreen` 使用 Coil 3 `AsyncImage` 加载图片，网络引擎使用 Ktor 3，图片地址集中在 `core:data`。
 - 数据库：Android 的 `ExampleRepository` 使用 `SQLiteOpenHelper` 保存示例记录，公共业务层只依赖 `ExampleRepository` 接口。
 - 键值对：用户名通过现有 `AppPrefs` 保存，Android 底层为 `SharedPreferences`，Desktop 为 Properties 文件。
 

@@ -11,8 +11,9 @@ import com.example.oneclient.core.ui.theme.LocalVirtualCHomeUiSpec
 import com.example.oneclient.core.ui.theme.OneClientTheme
 import com.example.oneclient.core.ui.theme.VirtualCHomeUiSpecProvider
 import com.example.oneclient.feature.home.ui.platformSafeDrawingPadding
+import com.example.oneclient.feature.home.ui.test.TestHomeScreen
 import com.example.oneclient.feature.home.DemoViewModel
-import com.example.oneclient.feature.home.ui.test.DemoHomeScreen
+import com.example.oneclient.feature.home.createDemoHttpClient
 
 /** 全应用入口：TopRemote 三端共用同一份首页、发布订单和订单列表 UI。 */
 @Composable
@@ -31,7 +32,9 @@ fun App() {
                         .fillMaxSize()
                         .platformSafeDrawingPadding(),
                 ) {
-                    DemoHomeScreen(viewModel { DemoViewModel(AppGraph.examples, AppGraph.prefs) })
+                    TestHomeScreen(viewModel {
+                        DemoViewModel(AppGraph.examples, AppGraph.prefs, createDemoHttpClient())
+                    })
                 }
             }
 //            RemoteServiceApp(

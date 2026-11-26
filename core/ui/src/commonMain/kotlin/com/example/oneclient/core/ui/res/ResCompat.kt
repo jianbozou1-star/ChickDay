@@ -41,6 +41,7 @@ private val PREVIEW_TEXT: Map<StringResource, String> = mapOf(
     Res.string.demo_database_hint to "输入一条记录",
     Res.string.demo_database_add to "写入数据库",
     Res.string.demo_database_empty to "暂无数据库记录",
+    Res.string.demo_database_record to "1：示例记录",
     Res.string.demo_preferences_title to "4. SharedPreferences 键值对",
     Res.string.demo_preferences_hint to "输入用户名",
     Res.string.demo_preferences_save to "保存键值",

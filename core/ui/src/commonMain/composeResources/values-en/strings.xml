@@ -19,6 +19,7 @@
     <string name="demo_database_hint">Enter a record</string>
     <string name="demo_database_add">Write to database</string>
     <string name="demo_database_empty">No database records</string>
+    <string name="demo_database_record">%1$d: %2$s</string>
     <string name="demo_preferences_title">4. SharedPreferences key-value</string>
     <string name="demo_preferences_hint">Enter a user name</string>
     <string name="demo_preferences_save">Save key</string>

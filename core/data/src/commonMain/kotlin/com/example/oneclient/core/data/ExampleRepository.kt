@@ -14,12 +14,12 @@ data class ExampleRecord(
 
 /**
  * 业务层只依赖这个接口，平台层负责网络和数据库实现。
- * Android 使用 HttpURLConnection + SQLiteOpenHelper，其他平台可替换为对应实现。
+ * 网络请求由 feature 层的 Ktor Client 负责；这里仅抽象本地记录存储。
  */
 interface ExampleRepository {
-    suspend fun fetchItems(): Result<List<ExampleItem>>
     fun readRecords(): List<ExampleRecord>
     fun addRecord(value: String): List<ExampleRecord>
 }
 
 const val DEMO_IMAGE_URL = "https://picsum.photos/640/360"
+const val DEMO_API_URL = "https://jsonplaceholder.typicode.com/posts?_limit=3"
