@@ -10,6 +10,7 @@ import com.example.oneclient.core.data.ExampleRepository
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -24,6 +25,8 @@ data class DemoUiState(
     val items: List<ExampleItem> = emptyList(),
     val networkError: String? = null,
     val records: List<ExampleRecord> = emptyList(),
+    val databaseLoading: Boolean = true,
+    val databaseError: Boolean = false,
     val userName: String = "",
 )
 
@@ -34,7 +37,6 @@ class DemoViewModel(
 ) : ViewModel() {
     private val _state = MutableStateFlow(
         DemoUiState(
-            records = repository.readRecords(),
             userName = prefs.userName.orEmpty(),
         ),
     )
@@ -42,6 +44,7 @@ class DemoViewModel(
 
     init {
         refreshNetworkData()
+        updateDatabase { repository.readRecords() }
     }
 
     fun refreshNetworkData() {
@@ -68,9 +71,32 @@ class DemoViewModel(
         _state.value = _state.value.copy(userName = value)
     }
 
-    fun addDatabaseRecord(value: String) {
-        if (value.isBlank()) return
-        _state.value = _state.value.copy(records = repository.addRecord(value))
+    fun refreshDatabaseRecords() {
+        if (_state.value.databaseLoading) return
+        updateDatabase { repository.readRecords() }
+    }
+
+    fun addDatabaseRecord(value: String, onSaved: () -> Unit) {
+        if (value.isBlank() || _state.value.databaseLoading) return
+        updateDatabase(onSaved) { repository.addRecord(value) }
+    }
+
+    private fun updateDatabase(
+        onSuccess: () -> Unit = {},
+        operation: suspend () -> List<ExampleRecord>,
+    ) {
+        _state.value = _state.value.copy(databaseLoading = true, databaseError = false)
+        viewModelScope.launch {
+            try {
+                val records = operation()
+                _state.value = _state.value.copy(records = records, databaseLoading = false)
+                onSuccess()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                _state.value = _state.value.copy(databaseLoading = false, databaseError = true)
+            }
+        }
     }
 
     override fun onCleared() {

@@ -13,12 +13,11 @@ data class ExampleRecord(
 )
 
 /**
- * 业务层只依赖这个接口，平台层负责网络和数据库实现。
- * 网络请求由 feature 层的 Ktor Client 负责；这里仅抽象本地记录存储。
+ * 公共 SQLDelight 实现负责查询，平台层只负责创建数据库驱动。
  */
 interface ExampleRepository {
-    fun readRecords(): List<ExampleRecord>
-    fun addRecord(value: String): List<ExampleRecord>
+    suspend fun readRecords(): List<ExampleRecord>
+    suspend fun addRecord(value: String): List<ExampleRecord>
 }
 
 const val DEMO_IMAGE_URL = "https://picsum.photos/640/360"

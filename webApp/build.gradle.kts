@@ -24,5 +24,13 @@ kotlin {
 
             implementation(libs.compose.ui)
         }
+        jsMain.dependencies {
+            implementation(npm("sql.js", libs.versions.sqljs.get()))
+            implementation(devNpm("copy-webpack-plugin", libs.versions.copy.webpack.plugin.get()))
+        }
+        wasmJsMain.dependencies {
+            implementation(npm("sql.js", libs.versions.sqljs.get()))
+            implementation(devNpm("copy-webpack-plugin", libs.versions.copy.webpack.plugin.get()))
+        }
     }
 }

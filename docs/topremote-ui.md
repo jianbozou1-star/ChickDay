@@ -27,3 +27,16 @@
 - 键值对：用户名通过现有 `AppPrefs` 保存，Android 底层为 `SharedPreferences`，Desktop 为 Properties 文件。
 
 JS/Wasm 和 Desktop 当前提供内存或占位实现，接入正式项目时应在对应平台替换网络、图片和数据库适配器。
+
+### 2026-11-27：公共数据库替换方案
+
+本节取代上文的 Android `SQLiteOpenHelper` 与 Desktop、JS/Wasm 内存数据库方案。
+
+- [x] 使用 SQLDelight 2.1.0；表结构和命名查询位于 `core/data/src/commonMain/sqldelight`，公共 `SqlDelightExampleRepository` 负责查询及写入。
+- [x] `ExampleRepository.readRecords()` / `addRecord()` 改为 `suspend`。Android、Desktop 在 IO dispatcher 执行；ViewModel 提供加载、失败、重试状态，写入成功才清空输入。
+- [x] Android 使用 `AndroidSqliteDriver`，沿用 `one_client_examples.db`、版本 1 和 `records(id, value)`，保留旧示例记录。当前无需迁移；以后修改表结构须补充 SQLDelight `.sqm` 迁移文件。
+- [x] Desktop 使用 `JdbcSqliteDriver`，文件保存在用户目录的 `.oneclient/one_client_examples.db`。
+- [x] JS/Wasm 使用 `WebWorkerDriver`，共享 `webApp/src/webMain/resources/database-worker.js`。Worker 使用 SQL.js 执行 SQLite，通过 IndexedDB 保存文件；写入确认在 IndexedDB 事务提交后返回。浏览器禁止 IndexedDB 或存储不可用时显示数据库错误，不退回内存存储。
+- [x] Webpack 配置复制 NPM `sql.js` 包中的 JS/Wasm 文件到 `sqlite/`，运行时无需加载第三方 CDN。发布时同时部署 `database-worker.js` 和 `sqlite/` 资源。
+
+SQLDelight 生成代码由 Gradle 正常同步/构建生成，不手动提交生成文件。本次遵循项目规则，仅检查 diff，未运行代码生成、编译或测试。iOS 尚未配置 target，未来可在现有公共 Schema/Repository 上接入 Native driver。

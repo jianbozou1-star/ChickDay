@@ -35,6 +35,8 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.ktor.client.core)
+            implementation(libs.kotlinx.coroutinesCore)
+            implementation(libs.sqldelight.async)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -44,6 +46,18 @@ kotlin {
             implementation(libs.kotlinx.coroutinesCore)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
+            implementation(libs.sqldelight.android)
+        }
+        jvmMain.dependencies {
+            implementation(libs.sqldelight.sqlite)
+        }
+        jsMain.dependencies {
+            implementation(libs.sqldelight.worker)
+            implementation(libs.kotlinx.browser)
+        }
+        wasmJsMain.dependencies {
+            implementation(libs.sqldelight.worker)
+            implementation(libs.kotlinx.browser)
         }
     }
 }

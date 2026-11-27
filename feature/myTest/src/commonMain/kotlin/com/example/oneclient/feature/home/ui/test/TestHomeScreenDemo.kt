@@ -28,8 +28,11 @@ import com.example.oneclient.core.data.DEMO_IMAGE_URL
 import com.example.oneclient.core.ui.res.Res
 import com.example.oneclient.core.ui.res.demo_database_add
 import com.example.oneclient.core.ui.res.demo_database_empty
+import com.example.oneclient.core.ui.res.demo_database_error
 import com.example.oneclient.core.ui.res.demo_database_hint
+import com.example.oneclient.core.ui.res.demo_database_loading
 import com.example.oneclient.core.ui.res.demo_database_record
+import com.example.oneclient.core.ui.res.demo_database_retry
 import com.example.oneclient.core.ui.res.demo_database_title
 import com.example.oneclient.core.ui.res.demo_image_title
 import com.example.oneclient.core.ui.res.demo_network_empty
@@ -93,14 +96,29 @@ fun TestHomeScreen(viewModel: DemoViewModel) {
                 onValueChange = { recordInput = it },
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text(resString(Res.string.demo_database_hint)) },
+                enabled = !state.databaseLoading,
             )
-            Button(onClick = {
-                viewModel.addDatabaseRecord(recordInput)
-                recordInput = ""
-            }) {
+            Button(
+                enabled = !state.databaseLoading && recordInput.isNotBlank(),
+                onClick = {
+                    viewModel.addDatabaseRecord(recordInput) { recordInput = "" }
+                },
+            ) {
                 Text(resString(Res.string.demo_database_add))
             }
-            if (state.records.isEmpty()) {
+            if (state.databaseLoading) {
+                Text(resString(Res.string.demo_database_loading))
+            }
+            if (state.databaseError) {
+                Text(
+                    resString(Res.string.demo_database_error),
+                    color = MaterialTheme.colorScheme.error,
+                )
+                Button(onClick = viewModel::refreshDatabaseRecords) {
+                    Text(resString(Res.string.demo_database_retry))
+                }
+            }
+            if (state.records.isEmpty() && !state.databaseLoading && !state.databaseError) {
                 Text(resString(Res.string.demo_database_empty))
             } else {
                 state.records.forEach { record ->

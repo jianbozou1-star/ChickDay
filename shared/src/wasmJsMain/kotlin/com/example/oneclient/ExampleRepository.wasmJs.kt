@@ -1,18 +1,22 @@
 package com.example.oneclient
 
-import com.example.oneclient.core.data.ExampleRecord
+import app.cash.sqldelight.driver.worker.WebWorkerDriver
+import com.example.oneclient.core.data.ExampleDatabaseConfig
 import com.example.oneclient.core.data.ExampleRepository
+import com.example.oneclient.core.data.SqlDelightExampleRepository
+import kotlinx.coroutines.Dispatchers
+import org.w3c.dom.Worker
 
-private class WasmExampleRepository : ExampleRepository {
-    private val records = mutableListOf<ExampleRecord>()
-    private var nextId = 1L
-
-    override fun readRecords(): List<ExampleRecord> = records.toList()
-
-    override fun addRecord(value: String): List<ExampleRecord> {
-        records += ExampleRecord(nextId++, value)
-        return records.toList()
-    }
-}
-
-actual fun createExampleRepository(): ExampleRepository = WasmExampleRepository()
+actual fun createExampleRepository(): ExampleRepository = SqlDelightExampleRepository(
+    driverFactory = {
+        val driver = WebWorkerDriver(Worker(ExampleDatabaseConfig.workerUrl))
+        try {
+            ExampleDatabaseConfig.initializeWebDriver(driver)
+            driver
+        } catch (error: Throwable) {
+            driver.close()
+            throw error
+        }
+    },
+    dispatcher = Dispatchers.Default,
+)

@@ -15,11 +15,14 @@
     <string name="demo_network_empty">暂无网络数据</string>
     <string name="demo_network_error">请求失败：%1$s</string>
     <string name="demo_image_title">2. 网络图片</string>
-    <string name="demo_database_title">3. SQLite 数据库</string>
+    <string name="demo_database_title">3. KMP 数据库（SQLDelight）</string>
     <string name="demo_database_hint">输入一条记录</string>
     <string name="demo_database_add">写入数据库</string>
     <string name="demo_database_empty">暂无数据库记录</string>
     <string name="demo_database_record">%1$d：%2$s</string>
+    <string name="demo_database_loading">正在读写数据库…</string>
+    <string name="demo_database_error">数据库读写失败，请重试</string>
+    <string name="demo_database_retry">重新读取</string>
     <string name="demo_preferences_title">4. SharedPreferences 键值对</string>
     <string name="demo_preferences_hint">输入用户名</string>
     <string name="demo_preferences_save">保存键值</string>
