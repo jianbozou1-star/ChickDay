@@ -17,7 +17,7 @@ import com.example.oneclient.feature.home.createDemoHttpClient
 
 /** 全应用入口：TopRemote 三端共用同一份首页、发布订单和订单列表 UI。 */
 @Composable
-fun App() {
+fun App(onBrowserTitleChanged: (String) -> Unit = {}) {
     OneClientTheme {
         VirtualCHomeUiSpecProvider {
             Box(modifier = Modifier.fillMaxSize()) {
@@ -32,9 +32,10 @@ fun App() {
                         .fillMaxSize()
                         .platformSafeDrawingPadding(),
                 ) {
-                    TestHomeScreen(viewModel {
-                        DemoViewModel(AppGraph.examples, AppGraph.prefs, createDemoHttpClient())
-                    })
+                    TestHomeScreen(onBrowserTitleChanged = onBrowserTitleChanged)
+//                    TestHomeScreen(viewModel {
+//                        DemoViewModel(AppGraph.examples, AppGraph.prefs, createDemoHttpClient())
+//                    })
                 }
             }
 //            RemoteServiceApp(
