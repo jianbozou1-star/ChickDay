@@ -9,10 +9,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -21,19 +25,30 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.oneclient.core.ui.components.ShadowCard
 import com.example.oneclient.core.ui.res.Res
 import com.example.oneclient.core.ui.res.app_name
 import com.example.oneclient.core.ui.res.home_action_increment
 import com.example.oneclient.core.ui.res.home_browser_title
 import com.example.oneclient.core.ui.res.home_count
+import com.example.oneclient.core.ui.res.home_content_one
+import com.example.oneclient.core.ui.res.home_content_two
 import com.example.oneclient.core.ui.res.resString
 import com.example.oneclient.core.ui.res.virtual_c_home_title
+import com.example.oneclient.core.ui.theme.Dimens
 import com.example.oneclient.core.ui.theme.LocalVirtualCHomeUiSpec
+import com.example.oneclient.feature.home.TestHomeViewModel
 import com.example.oneclient.core.ui.theme.VirtualCHomeColors as Colors
 
 @Composable
-fun TestHomeScreen(onBrowserTitleChanged: (String) -> Unit = {}) {
-    var count by remember { mutableStateOf(0) }
+fun TestHomeScreen(
+    viewModel: TestHomeViewModel,
+    onBrowserTitleChanged: (String) -> Unit = {},
+) {
+    val count by viewModel.count.collectAsState()
+    var hasIncremented by remember(viewModel) { mutableStateOf(false) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val countMessage = resString(Res.string.home_count, count)
     val browserTitle = resString(
         Res.string.home_browser_title,
         resString(Res.string.app_name),
@@ -43,6 +58,11 @@ fun TestHomeScreen(onBrowserTitleChanged: (String) -> Unit = {}) {
     // 只有标题变化时才更新浏览器，不在重组过程中直接操作 DOM。
     LaunchedEffect(browserTitle, onBrowserTitleChanged) {
         onBrowserTitleChanged(browserTitle)
+    }
+
+    // 首次进入不提示；连续点击时取消旧提示，只展示最新计数。
+    LaunchedEffect(count) {
+        if (hasIncremented) snackbarHostState.showSnackbar(countMessage)
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -64,28 +84,55 @@ fun TestHomeScreen(onBrowserTitleChanged: (String) -> Unit = {}) {
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    text = "内容 1",
-                    textAlign = TextAlign.Center,
-                )
-                Text("内容 2")
-                Text(resString(Res.string.home_count, count))
+                ShadowCard {
+                    Text(
+                        modifier = Modifier.fillMaxWidth(),
+                        text = resString(Res.string.home_content_one),
+                        textAlign = TextAlign.Center,
+                    )
+                }
+                ShadowCard {
+                    Text(
+                        modifier = Modifier.fillMaxWidth(),
+                        text = resString(Res.string.home_content_two),
+                        textAlign = TextAlign.Center,
+                    )
+                }
+                Text(countMessage)
                 // ...
             }
 
-            // 3. 底部悬浮按钮，浮在内容之上
-            Button(
-                onClick = { count += 1 },
+            // 3. 提示在底部水平居中，位于按钮上方。
+            Column(
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)   // ← 关键：底部居中
-
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 24.dp)
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text(resString(Res.string.home_action_increment))
+                SnackbarHost(
+                    hostState = snackbarHostState,
+                    modifier = Modifier
+                        .padding(horizontal = Dimens.spaceMd),
+                ) { data ->
+                    Snackbar {
+                        Text(
+                            text = data.visuals.message,
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                }
+                Button(
+                    onClick = {
+                        viewModel.increment()
+                        hasIncremented = true
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 24.dp),
+                ) {
+                    Text(resString(Res.string.home_action_increment))
+                }
             }
         }
     }

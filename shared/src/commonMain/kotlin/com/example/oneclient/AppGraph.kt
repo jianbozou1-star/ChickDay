@@ -10,7 +10,7 @@ import com.example.oneclient.core.data.OrderRepository
  * 平台存储工厂（expect/actual）：唯一允许感知平台实现的地方，集中在 shared。
  * - Android：SharedPreferences
  * - Desktop(JVM)：~/.oneclient/prefs.properties
- * - Web(js/wasmJs)：内存实现（TODO: 接入 localStorage）
+ * - Web(js/wasmJs)：localStorage
  */
 expect fun createKeyValueStorage(): KeyValueStorage
 

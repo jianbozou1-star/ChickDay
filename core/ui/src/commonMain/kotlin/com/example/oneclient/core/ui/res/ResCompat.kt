@@ -31,6 +31,8 @@ private val PREVIEW_TEXT: Map<StringResource, String> = mapOf(
     Res.string.home_count to "计数：3",
     Res.string.home_browser_title to "OneClient - 3",
     Res.string.home_action_increment to "点我 +1",
+    Res.string.home_content_one to "内容 1",
+    Res.string.home_content_two to "内容 2",
     Res.string.home_persist_hint to "计数已持久化，重启应用不会丢失",
     Res.string.demo_network_title to "1. 网络请求",
     Res.string.demo_network_refresh to "重新请求",
