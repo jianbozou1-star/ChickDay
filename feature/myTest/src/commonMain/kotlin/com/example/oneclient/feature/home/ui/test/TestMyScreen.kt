@@ -9,11 +9,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -40,12 +42,14 @@ import com.example.oneclient.core.ui.theme.LocalVirtualCHomeUiSpec
 import com.example.oneclient.feature.home.TestHomeViewModel
 import com.example.oneclient.core.ui.theme.VirtualCHomeColors as Colors
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TestHomeScreen(
     viewModel: TestHomeViewModel,
     onBrowserTitleChanged: (String) -> Unit = {},
 ) {
     val count by viewModel.count.collectAsState()
+    val isRefreshing by viewModel.isRefreshing.collectAsState()
     var hasIncremented by remember(viewModel) { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val countMessage = resString(Res.string.home_count, count)
@@ -76,30 +80,38 @@ fun TestHomeScreen(
                 .weight(1f)      // 占满剩余高度 ← 相当于 LinearLayout 的 weight
                 .fillMaxWidth()
         ) {
-            // 内容（LinearLayout 等价物）
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+            // 下拉只重新读取本地数据，不触发加一提示。
+            PullToRefreshBox(
+                isRefreshing = isRefreshing,
+                onRefresh = {
+                    hasIncremented = false
+                    viewModel.refresh()
+                },
+                modifier = Modifier.fillMaxSize(),
             ) {
-                ShadowCard {
-                    Text(
-                        modifier = Modifier.fillMaxWidth(),
-                        text = resString(Res.string.home_content_one),
-                        textAlign = TextAlign.Center,
-                    )
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(Dimens.spaceMd)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(Dimens.spaceSm),
+                ) {
+                    ShadowCard {
+                        Text(
+                            modifier = Modifier.fillMaxWidth(),
+                            text = resString(Res.string.home_content_one),
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                    ShadowCard {
+                        Text(
+                            modifier = Modifier.fillMaxWidth(),
+                            text = resString(Res.string.home_content_two),
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                    Text(countMessage)
                 }
-                ShadowCard {
-                    Text(
-                        modifier = Modifier.fillMaxWidth(),
-                        text = resString(Res.string.home_content_two),
-                        textAlign = TextAlign.Center,
-                    )
-                }
-                Text(countMessage)
-                // ...
             }
 
             // 3. 提示在底部水平居中，位于按钮上方。

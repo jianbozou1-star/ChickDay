@@ -22,3 +22,6 @@ interface ExampleRepository {
 
 const val DEMO_IMAGE_URL = "https://picsum.photos/640/360"
 const val DEMO_API_URL = "https://jsonplaceholder.typicode.com/posts?_limit=3"
+
+/** 下拉刷新演示的模拟等待时长。 */
+const val DEMO_REFRESH_DELAY_MILLIS = 2_000L
