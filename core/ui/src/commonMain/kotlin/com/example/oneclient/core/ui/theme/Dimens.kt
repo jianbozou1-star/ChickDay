@@ -18,10 +18,12 @@ object Dimens {
     val demoImageHeight: Dp = 180.dp
     val demoCardPadding: Dp = 12.dp
     val demoCardElevation: Dp = 8.dp
+    val demoActionPadding: Dp = 24.dp
 
     // 组件尺寸
     val logoSize: Dp = 96.dp
     val cardRadius: Dp = 12.dp
+    val shadowCardMinHeight: Dp = 150.dp
     val primaryButtonHeight: Dp = 52.dp
     val yearFieldWidth: Dp = 112.dp
     val cardElevation: Dp = 2.dp

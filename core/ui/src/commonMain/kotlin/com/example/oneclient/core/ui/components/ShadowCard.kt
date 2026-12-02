@@ -2,6 +2,7 @@ package com.example.oneclient.core.ui.components
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -27,7 +28,10 @@ fun ShadowCard(
         elevation = CardDefaults.cardElevation(defaultElevation = Dimens.demoCardElevation),
     ) {
         Box(
-            modifier = Modifier.fillMaxWidth().padding(Dimens.spaceMd),
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = Dimens.shadowCardMinHeight)
+                .padding(Dimens.spaceMd),
             contentAlignment = Alignment.Center,
         ) {
             content()

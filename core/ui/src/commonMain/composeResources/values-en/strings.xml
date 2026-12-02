@@ -11,6 +11,7 @@
     <string name="home_action_increment">Tap to +1</string>
     <string name="home_content_one">Content 1</string>
     <string name="home_content_two">Content 2</string>
+    <string name="home_content_item">Content %1$d</string>
     <string name="home_persist_hint">Count is persisted and survives app restarts</string>
     <string name="demo_network_title">1. Network request</string>
     <string name="demo_network_refresh">Request again</string>
