@@ -23,6 +23,7 @@ object Dimens {
     val demoRefreshIndicatorHeight: Dp = 64.dp
 
     // 组件尺寸
+    val titleBarIconSize: Dp = 24.dp
     val logoSize: Dp = 96.dp
     val cardRadius: Dp = 12.dp
     val shadowCardMinHeight: Dp = 150.dp

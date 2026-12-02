@@ -3,6 +3,9 @@
     <!-- App common -->
     <string name="app_name">OneClient</string>
     <string name="cd_logo">App icon</string>
+    <string name="title_bar_action">Action</string>
+    <string name="title_bar_add">+1</string>
+    <string name="title_bar_refresh">Refresh</string>
 
     <!-- Home -->
     <string name="home_platform">Platform: %1$s</string>

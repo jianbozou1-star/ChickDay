@@ -26,6 +26,10 @@ private val PREVIEW_TEXT: Map<StringResource, String> = mapOf(
     // 应用通用
     Res.string.app_name to "OneClient",
     Res.string.cd_logo to "应用图标",
+    Res.string.remote_back to "返回",
+    Res.string.title_bar_action to "操作",
+    Res.string.title_bar_add to "+1",
+    Res.string.title_bar_refresh to "刷新",
     // 首页
     Res.string.home_platform to "运行平台：Desktop",
     Res.string.home_count to "计数：3",

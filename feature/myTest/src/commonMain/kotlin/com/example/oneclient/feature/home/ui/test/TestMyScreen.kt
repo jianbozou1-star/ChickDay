@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import com.example.oneclient.core.ui.components.TitleBar
 import com.example.oneclient.core.ui.res.Res
 import com.example.oneclient.core.ui.res.app_name
 import com.example.oneclient.core.ui.res.home_action_increment
@@ -39,7 +40,10 @@ import com.example.oneclient.core.ui.res.home_refresh_hint
 import com.example.oneclient.core.ui.res.home_refresh_loading
 import com.example.oneclient.core.ui.res.home_refresh_release
 import com.example.oneclient.core.ui.res.resString
+import com.example.oneclient.core.ui.res.title_bar_add
+import com.example.oneclient.core.ui.res.title_bar_refresh
 import com.example.oneclient.core.ui.theme.Dimens
+import com.example.oneclient.core.ui.theme.LocalVirtualCHomeUiSpec
 import com.example.oneclient.feature.home.TestHomeViewModel
 import com.lt.compose_views.refresh_layout.RefreshContentStateEnum
 import com.lt.compose_views.refresh_layout.RefreshLayoutState
@@ -103,8 +107,28 @@ fun TestHomeScreen(
     LaunchedEffect(bottomRefreshState, isLoadingMore) {
         if (!isLoadingMore) bottomRefreshState.setRefreshState(RefreshContentStateEnum.Stop)
     }
+    val onIncrementClick: () -> Unit = {
+        viewModel.increment()
+        incrementedCount = viewModel.count.value
+    }
 
     Column(modifier = Modifier.fillMaxSize()) {
+        TitleBar(
+            title = resString(Res.string.app_name),
+            onBackClick = {},
+            showBackButton = true,
+            showRightText = true,
+            rightText = resString(Res.string.title_bar_add),
+            onRightTextClick = onIncrementClick,
+            showRightIcon = true,
+            rightIcon = LocalVirtualCHomeUiSpec.current.assets.connectionReload,
+            rightIconContentDescription = resString(Res.string.title_bar_refresh),
+            onRightIconClick = {
+                if (!viewModel.isRefreshing.value && !viewModel.isLoadingMore.value) {
+                    topRefreshState.setRefreshState(RefreshContentStateEnum.Refreshing)
+                }
+            },
+        )
         VerticalRefreshableLayout(
             topRefreshLayoutState = topRefreshState,
             bottomRefreshLayoutState = bottomRefreshState,
@@ -154,10 +178,7 @@ fun TestHomeScreen(
                 }
             }
             Button(
-                onClick = {
-                    viewModel.increment()
-                    incrementedCount = viewModel.count.value
-                },
+                onClick = onIncrementClick,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(Dimens.demoActionPadding),

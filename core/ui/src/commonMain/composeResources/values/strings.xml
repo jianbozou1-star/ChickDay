@@ -3,6 +3,9 @@
     <!-- 应用通用 -->
     <string name="app_name">OneClient</string>
     <string name="cd_logo">应用图标</string>
+    <string name="title_bar_action">操作</string>
+    <string name="title_bar_add">+1</string>
+    <string name="title_bar_refresh">刷新</string>
 
     <!-- 首页 -->
     <string name="home_platform">运行平台：%1$s</string>
