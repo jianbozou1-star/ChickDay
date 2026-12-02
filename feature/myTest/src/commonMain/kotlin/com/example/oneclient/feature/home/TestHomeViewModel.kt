@@ -3,6 +3,7 @@ package com.example.oneclient.feature.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.oneclient.core.data.AppPrefs
+import com.example.oneclient.core.data.DEMO_LOAD_MORE_DELAY_MILLIS
 import com.example.oneclient.core.data.DEMO_REFRESH_DELAY_MILLIS
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,8 +19,11 @@ class TestHomeViewModel(private val prefs: AppPrefs) : ViewModel() {
     private val _isRefreshing = MutableStateFlow(false)
     val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
 
+    private val _isLoadingMore = MutableStateFlow(false)
+    val isLoadingMore: StateFlow<Boolean> = _isLoadingMore.asStateFlow()
+
     fun refresh() {
-        if (_isRefreshing.value) return
+        if (_isRefreshing.value || _isLoadingMore.value) return
         _isRefreshing.value = true
         viewModelScope.launch {
             try {
@@ -28,6 +32,19 @@ class TestHomeViewModel(private val prefs: AppPrefs) : ViewModel() {
                 _count.value = prefs.launchCount
             } finally {
                 _isRefreshing.value = false
+            }
+        }
+    }
+
+    fun loadMore() {
+        if (_isRefreshing.value || _isLoadingMore.value) return
+        _isLoadingMore.value = true
+        viewModelScope.launch {
+            try {
+                delay(DEMO_LOAD_MORE_DELAY_MILLIS)
+                increment()
+            } finally {
+                _isLoadingMore.value = false
             }
         }
     }

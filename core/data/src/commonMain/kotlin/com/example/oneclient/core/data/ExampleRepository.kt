@@ -25,3 +25,6 @@ const val DEMO_API_URL = "https://jsonplaceholder.typicode.com/posts?_limit=3"
 
 /** 下拉刷新演示的模拟等待时长。 */
 const val DEMO_REFRESH_DELAY_MILLIS = 2_000L
+
+/** 加载更多沿用刷新演示的模拟等待时长。 */
+const val DEMO_LOAD_MORE_DELAY_MILLIS = DEMO_REFRESH_DELAY_MILLIS

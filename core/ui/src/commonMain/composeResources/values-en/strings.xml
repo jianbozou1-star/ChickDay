@@ -12,6 +12,12 @@
     <string name="home_content_one">Content 1</string>
     <string name="home_content_two">Content 2</string>
     <string name="home_content_item">Content %1$d</string>
+    <string name="home_load_more_hint">Pull up to load more</string>
+    <string name="home_load_more_loading">Loading…</string>
+    <string name="home_load_more_release">Release to load more</string>
+    <string name="home_refresh_hint">Pull down to refresh</string>
+    <string name="home_refresh_release">Release to refresh</string>
+    <string name="home_refresh_loading">Refreshing…</string>
     <string name="home_persist_hint">Count is persisted and survives app restarts</string>
     <string name="demo_network_title">1. Network request</string>
     <string name="demo_network_refresh">Request again</string>

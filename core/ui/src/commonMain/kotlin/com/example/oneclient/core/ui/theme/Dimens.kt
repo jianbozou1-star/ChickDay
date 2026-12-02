@@ -19,6 +19,8 @@ object Dimens {
     val demoCardPadding: Dp = 12.dp
     val demoCardElevation: Dp = 8.dp
     val demoActionPadding: Dp = 24.dp
+    val demoLoadMoreFooterMinHeight: Dp = 128.dp
+    val demoRefreshIndicatorHeight: Dp = 64.dp
 
     // 组件尺寸
     val logoSize: Dp = 96.dp

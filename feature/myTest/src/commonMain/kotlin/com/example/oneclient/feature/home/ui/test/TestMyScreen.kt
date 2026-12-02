@@ -3,17 +3,20 @@ package com.example.oneclient.feature.home.ui.test
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -29,11 +32,20 @@ import com.example.oneclient.core.ui.res.app_name
 import com.example.oneclient.core.ui.res.home_action_increment
 import com.example.oneclient.core.ui.res.home_browser_title
 import com.example.oneclient.core.ui.res.home_count
+import com.example.oneclient.core.ui.res.home_load_more_hint
+import com.example.oneclient.core.ui.res.home_load_more_loading
+import com.example.oneclient.core.ui.res.home_load_more_release
+import com.example.oneclient.core.ui.res.home_refresh_hint
+import com.example.oneclient.core.ui.res.home_refresh_loading
+import com.example.oneclient.core.ui.res.home_refresh_release
 import com.example.oneclient.core.ui.res.resString
 import com.example.oneclient.core.ui.theme.Dimens
 import com.example.oneclient.feature.home.TestHomeViewModel
+import com.lt.compose_views.refresh_layout.RefreshContentStateEnum
+import com.lt.compose_views.refresh_layout.RefreshLayoutState
+import com.lt.compose_views.refresh_layout.VerticalRefreshableLayout
+import kotlin.math.abs
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TestHomeScreen(
     viewModel: TestHomeViewModel,
@@ -41,9 +53,12 @@ fun TestHomeScreen(
 ) {
     val count by viewModel.count.collectAsState()
     val isRefreshing by viewModel.isRefreshing.collectAsState()
-    var hasIncremented by remember(viewModel) { mutableStateOf(false) }
+    val isLoadingMore by viewModel.isLoadingMore.collectAsState()
+    var incrementedCount by remember(viewModel) { mutableStateOf<Int?>(null) }
+    val listState = rememberLazyListState()
     val snackbarHostState = remember { SnackbarHostState() }
     val countMessage = resString(Res.string.home_count, count)
+    val incrementMessage = incrementedCount?.let { resString(Res.string.home_count, it) }
     val browserTitle = resString(
         Res.string.home_browser_title,
         resString(Res.string.app_name),
@@ -55,24 +70,54 @@ fun TestHomeScreen(
         onBrowserTitleChanged(browserTitle)
     }
 
-    // 首次进入不提示；连续点击时取消旧提示，只展示最新计数。
-    LaunchedEffect(count) {
-        if (hasIncremented) snackbarHostState.showSnackbar(countMessage)
+    // 只提示按钮加一，刷新和加载更多导致的数量变化不弹提示。
+    LaunchedEffect(incrementMessage) {
+        incrementMessage?.let { snackbarHostState.showSnackbar(it) }
+    }
+
+    val topRefreshState = remember(viewModel) {
+        RefreshLayoutState {
+            if (viewModel.isRefreshing.value || viewModel.isLoadingMore.value) {
+                setRefreshState(RefreshContentStateEnum.Stop)
+            } else {
+                incrementedCount = null
+                viewModel.refresh()
+            }
+        }
+    }
+    val bottomRefreshState = remember(viewModel) {
+        RefreshLayoutState {
+            if (viewModel.isRefreshing.value || viewModel.isLoadingMore.value) {
+                setRefreshState(RefreshContentStateEnum.Stop)
+            } else {
+                incrementedCount = null
+                viewModel.loadMore()
+            }
+        }
+    }
+
+    // 只在任务结束时复位组件，避免通过 Refreshing 状态重复触发请求。
+    LaunchedEffect(topRefreshState, isRefreshing) {
+        if (!isRefreshing) topRefreshState.setRefreshState(RefreshContentStateEnum.Stop)
+    }
+    LaunchedEffect(bottomRefreshState, isLoadingMore) {
+        if (!isLoadingMore) bottomRefreshState.setRefreshState(RefreshContentStateEnum.Stop)
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        // 下拉只重新读取本地数据，不触发加一提示。
-        PullToRefreshBox(
-            isRefreshing = isRefreshing,
-            onRefresh = {
-                hasIncremented = false
-                viewModel.refresh()
-            },
+        VerticalRefreshableLayout(
+            topRefreshLayoutState = topRefreshState,
+            bottomRefreshLayoutState = bottomRefreshState,
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth(),
+            topUserEnable = !isLoadingMore,
+            bottomUserEnable = !isRefreshing,
+            topRefreshContent = { TestRefreshIndicator(isLoadMore = false) },
+            bottomRefreshContent = { TestRefreshIndicator(isLoadMore = true) },
         ) {
             LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(Dimens.spaceMd),
                 verticalArrangement = Arrangement.spacedBy(Dimens.spaceSm),
@@ -81,7 +126,11 @@ fun TestHomeScreen(
                     TestHomeCardItem(index = index)
                 }
                 item {
-                    Text(countMessage)
+                    Text(
+                        text = countMessage,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                    )
                 }
             }
         }
@@ -107,7 +156,7 @@ fun TestHomeScreen(
             Button(
                 onClick = {
                     viewModel.increment()
-                    hasIncremented = true
+                    incrementedCount = viewModel.count.value
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -116,5 +165,34 @@ fun TestHomeScreen(
                 Text(resString(Res.string.home_action_increment))
             }
         }
+    }
+}
+
+@Composable
+private fun RefreshLayoutState.TestRefreshIndicator(isLoadMore: Boolean) {
+    val refreshState by getRefreshContentState()
+    val hint = if (isLoadMore) Res.string.home_load_more_hint else Res.string.home_refresh_hint
+    val message = when (refreshState) {
+        RefreshContentStateEnum.Stop -> hint
+        RefreshContentStateEnum.Refreshing -> {
+            if (isLoadMore) Res.string.home_load_more_loading else Res.string.home_refresh_loading
+        }
+        RefreshContentStateEnum.Dragging -> {
+            if (abs(getRefreshContentOffset()) >= getRefreshContentThreshold()) {
+                if (isLoadMore) Res.string.home_load_more_release else Res.string.home_refresh_release
+            } else {
+                hint
+            }
+        }
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth().height(Dimens.demoRefreshIndicatorHeight),
+        horizontalArrangement = Arrangement.spacedBy(Dimens.spaceSm, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (refreshState == RefreshContentStateEnum.Refreshing) {
+            CircularProgressIndicator(modifier = Modifier.size(Dimens.spaceLg))
+        }
+        Text(text = resString(message), textAlign = TextAlign.Center)
     }
 }
