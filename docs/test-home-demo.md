@@ -28,4 +28,11 @@
 - [x] 通过整页 `BoxWithConstraints` 的宽高比判断横竖屏，不叠加宽度断点；列数统一定义在 `Dimens`。
 - [x] 横竖屏共用同一份 ViewModel 和网格滚动状态；计数文案跨整行显示，标题栏、上下拉刷新和底部操作保持原行为。
 
+## 横竖屏 Content 拆分更新
+
+- [x] `TestHomeScreen` 统一持有 ViewModel、网格与刷新状态、Snackbar 状态和事件，标题栏共用。
+- [x] `PortraitContent` 负责上下布局：上方单列卡片，下方操作区。
+- [x] `LandscapeContent` 负责左右分栏：左侧双列卡片，右侧操作区；侧栏宽度统一定义在 `Dimens`。
+- [x] 两套布局只接收状态和回调，共用 `TestHomeCardGrid` 与 `TestHomeActions`，不创建 ViewModel 或启动业务任务；本方案取代此前两种方向都使用底部操作区的排布。
+
 验证范围：按项目规则仅检查相关 diff，不执行编译或测试。

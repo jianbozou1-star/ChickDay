@@ -23,6 +23,7 @@ object Dimens {
     val demoRefreshIndicatorHeight: Dp = 64.dp
     const val demoPortraitColumnCount: Int = 1
     const val demoLandscapeColumnCount: Int = 2
+    val demoLandscapeActionsWidth: Dp = 200.dp
 
     // 组件尺寸
     val titleBarIconSize: Dp = 24.dp
