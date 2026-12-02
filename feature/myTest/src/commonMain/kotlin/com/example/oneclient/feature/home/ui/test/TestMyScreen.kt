@@ -1,6 +1,7 @@
 package com.example.oneclient.feature.home.ui.test
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -9,8 +10,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Snackbar
@@ -59,7 +62,7 @@ fun TestHomeScreen(
     val isRefreshing by viewModel.isRefreshing.collectAsState()
     val isLoadingMore by viewModel.isLoadingMore.collectAsState()
     var incrementedCount by remember(viewModel) { mutableStateOf<Int?>(null) }
-    val listState = rememberLazyListState()
+    val gridState = rememberLazyGridState()
     val snackbarHostState = remember { SnackbarHostState() }
     val countMessage = resString(Res.string.home_count, count)
     val incrementMessage = incrementedCount?.let { resString(Res.string.home_count, it) }
@@ -112,78 +115,88 @@ fun TestHomeScreen(
         incrementedCount = viewModel.count.value
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        TitleBar(
-            title = resString(Res.string.app_name),
-            onBackClick = {},
-            showBackButton = true,
-            showRightText = true,
-            rightText = resString(Res.string.title_bar_add),
-            onRightTextClick = onIncrementClick,
-            showRightIcon = true,
-            rightIcon = LocalVirtualCHomeUiSpec.current.assets.connectionReload,
-            rightIconContentDescription = resString(Res.string.title_bar_refresh),
-            onRightIconClick = {
-                if (!viewModel.isRefreshing.value && !viewModel.isLoadingMore.value) {
-                    topRefreshState.setRefreshState(RefreshContentStateEnum.Refreshing)
-                }
-            },
-        )
-        VerticalRefreshableLayout(
-            topRefreshLayoutState = topRefreshState,
-            bottomRefreshLayoutState = bottomRefreshState,
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
-            topUserEnable = !isLoadingMore,
-            bottomUserEnable = !isRefreshing,
-            topRefreshContent = { TestRefreshIndicator(isLoadMore = false) },
-            bottomRefreshContent = { TestRefreshIndicator(isLoadMore = true) },
-        ) {
-            LazyColumn(
-                state = listState,
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(Dimens.spaceMd),
-                verticalArrangement = Arrangement.spacedBy(Dimens.spaceSm),
-            ) {
-                items(count = count, key = { index -> index }) { index ->
-                    TestHomeCardItem(index = index)
-                }
-                item {
-                    Text(
-                        text = countMessage,
-                        modifier = Modifier.fillMaxWidth(),
-                        textAlign = TextAlign.Center,
-                    )
-                }
-            }
+    // 按整页可用区域判断横竖屏，避免标题栏和底部按钮影响宽高比。
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val columnCount = if (maxWidth > maxHeight) {
+            Dimens.demoLandscapeColumnCount
+        } else {
+            Dimens.demoPortraitColumnCount
         }
-
-        // 底部操作区独立占位，避免遮挡最后一张卡片。
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            SnackbarHost(
-                hostState = snackbarHostState,
+        Column(modifier = Modifier.fillMaxSize()) {
+            TitleBar(
+                title = resString(Res.string.app_name),
+                onBackClick = {},
+                showBackButton = true,
+                showRightText = true,
+                rightText = resString(Res.string.title_bar_add),
+                onRightTextClick = onIncrementClick,
+                showRightIcon = true,
+                rightIcon = LocalVirtualCHomeUiSpec.current.assets.connectionReload,
+                rightIconContentDescription = resString(Res.string.title_bar_refresh),
+                onRightIconClick = {
+                    if (!viewModel.isRefreshing.value && !viewModel.isLoadingMore.value) {
+                        topRefreshState.setRefreshState(RefreshContentStateEnum.Refreshing)
+                    }
+                },
+            )
+            VerticalRefreshableLayout(
+                topRefreshLayoutState = topRefreshState,
+                bottomRefreshLayoutState = bottomRefreshState,
                 modifier = Modifier
-                    .padding(horizontal = Dimens.spaceMd),
-            ) { data ->
-                Snackbar {
-                    Text(
-                        text = data.visuals.message,
-                        modifier = Modifier.fillMaxWidth(),
-                        textAlign = TextAlign.Center,
-                    )
+                    .weight(1f)
+                    .fillMaxWidth(),
+                topUserEnable = !isLoadingMore,
+                bottomUserEnable = !isRefreshing,
+                topRefreshContent = { TestRefreshIndicator(isLoadMore = false) },
+                bottomRefreshContent = { TestRefreshIndicator(isLoadMore = true) },
+            ) {
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(columnCount),
+                    state = gridState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(Dimens.spaceMd),
+                    verticalArrangement = Arrangement.spacedBy(Dimens.spaceSm),
+                    horizontalArrangement = Arrangement.spacedBy(Dimens.spaceSm),
+                ) {
+                    items(count = count, key = { index -> index }) { index ->
+                        TestHomeCardItem(index = index)
+                    }
+                    item(span = { GridItemSpan(maxLineSpan) }) {
+                        Text(
+                            text = countMessage,
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.Center,
+                        )
+                    }
                 }
             }
-            Button(
-                onClick = onIncrementClick,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(Dimens.demoActionPadding),
+
+            // 底部操作区独立占位，避免遮挡最后一张卡片。
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text(resString(Res.string.home_action_increment))
+                SnackbarHost(
+                    hostState = snackbarHostState,
+                    modifier = Modifier
+                        .padding(horizontal = Dimens.spaceMd),
+                ) { data ->
+                    Snackbar {
+                        Text(
+                            text = data.visuals.message,
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                }
+                Button(
+                    onClick = onIncrementClick,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(Dimens.demoActionPadding),
+                ) {
+                    Text(resString(Res.string.home_action_increment))
+                }
             }
         }
     }

@@ -21,6 +21,8 @@ object Dimens {
     val demoActionPadding: Dp = 24.dp
     val demoLoadMoreFooterMinHeight: Dp = 128.dp
     val demoRefreshIndicatorHeight: Dp = 64.dp
+    const val demoPortraitColumnCount: Int = 1
+    const val demoLandscapeColumnCount: Int = 2
 
     // 组件尺寸
     val titleBarIconSize: Dp = 24.dp
