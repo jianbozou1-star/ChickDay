@@ -30,6 +30,7 @@ import com.lt.compose_views.refresh_layout.RefreshLayoutState
 @Composable
 fun TestHomeScreen(
     viewModel: TestHomeViewModel,
+    onOpenDiagnostics: (Int) -> Unit,
     onBrowserTitleChanged: (String) -> Unit = {},
 ) {
     val count by viewModel.count.collectAsState()
@@ -118,6 +119,7 @@ fun TestHomeScreen(
                     bottomRefreshState = bottomRefreshState,
                     snackbarHostState = snackbarHostState,
                     onIncrementClick = onIncrementClick,
+                    onOpenDiagnostics = { onOpenDiagnostics(count) },
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                 )
             } else {
@@ -130,6 +132,7 @@ fun TestHomeScreen(
                     bottomRefreshState = bottomRefreshState,
                     snackbarHostState = snackbarHostState,
                     onIncrementClick = onIncrementClick,
+                    onOpenDiagnostics = { onOpenDiagnostics(count) },
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                 )
             }

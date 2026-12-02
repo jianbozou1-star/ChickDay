@@ -17,6 +17,20 @@ object VirtualCHomeColors {
     val divider = Color(0xFFF5F5F5)
 }
 
+/** 图片参考页采用固定浅色，不跟随系统切换聊天气泡及设备状态色。 */
+object CarUiColors {
+    val background = Color(0xFFEAF0F5)
+    val panel = VirtualCHomeColors.panel
+    val text = VirtualCHomeColors.text
+    val secondaryText = Color(0xFF89929D)
+    val accent = VirtualCHomeColors.publish
+    val onAccent = Color.White
+    val online = Color(0xFF26B873)
+    val border = Color(0xFFDCE2E8)
+    val incomingBubble = Color(0xFFF1F4F7)
+    val input = Color(0xFFF5F6F8)
+}
+
 /**
  * 品牌色板：唯一定义处。页面取色一律走 MaterialTheme.colorScheme，
  * 不允许在 UI 里写 Color(0xFF...)。

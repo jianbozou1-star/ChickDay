@@ -104,4 +104,32 @@
     <string name="order_cancel">Cancel order</string>
     <string name="order_confirm_cancel">Cancel order %1$s?</string>
     <string name="order_empty">No matching orders</string>
+
+    <!-- 远程诊断 UI 演示 -->
+    <string name="home_action_diagnostics">Open remote diagnostics</string>
+    <string name="car_ui_demo_notice">Local demo · No real device connected</string>
+    <string name="car_ui_vehicle">Vehicle</string>
+    <string name="car_ui_client_device">%1$s\n(C-end)</string>
+    <string name="car_ui_expert_device">%1$s\n(B-end)</string>
+    <string name="car_ui_latency">%1$d ms</string>
+    <string name="car_ui_latency_hint">Recommended &lt; %1$d ms</string>
+    <string name="car_ui_connected">Demo connected</string>
+    <string name="car_ui_voltage_label">Vehicle Battery Voltage\n(Recommended: &gt;12V)</string>
+    <string name="car_ui_unavailable">--</string>
+    <string name="car_ui_logs_title">Remote Connection Details</string>
+    <string name="car_ui_log_connected">%1$s   Remote Connection Successful (demo)</string>
+    <string name="car_ui_log_vehicle">%1$s   Vehicle information retrieved (demo)</string>
+    <string name="car_ui_source_count">Count passed from home: %1$d</string>
+    <string name="car_ui_demo_online">Demo online</string>
+    <string name="car_ui_message_ready">The vehicle is connected. Ready to check.</string>
+    <string name="car_ui_message_ignition">Please keep the ignition on.</string>
+    <string name="car_ui_message_confirmed">OK, ready.</string>
+    <string name="car_ui_now">Just now · Local</string>
+    <string name="car_ui_message_hint">Type a message (local demo)</string>
+    <string name="car_ui_send">Send</string>
+    <string name="car_ui_quick_message">Insert a quick message</string>
+    <string name="car_ui_avatar">T</string>
+    <string name="car_ui_show_logs">Show logs</string>
+    <string name="car_ui_hide_logs">Hide logs</string>
+    <string name="car_ui_exit">Exit demo</string>
 </resources>

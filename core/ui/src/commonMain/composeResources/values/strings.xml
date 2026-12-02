@@ -104,4 +104,32 @@
     <string name="order_cancel">取消订单</string>
     <string name="order_confirm_cancel">确认取消订单 %1$s？</string>
     <string name="order_empty">暂无符合条件的订单</string>
+
+    <!-- 远程诊断 UI 演示 -->
+    <string name="home_action_diagnostics">进入远程诊断</string>
+    <string name="car_ui_demo_notice">本地演示 · 未连接真实设备</string>
+    <string name="car_ui_vehicle">车辆</string>
+    <string name="car_ui_client_device">%1$s\n(C-end)</string>
+    <string name="car_ui_expert_device">%1$s\n(B-end)</string>
+    <string name="car_ui_latency">%1$d ms</string>
+    <string name="car_ui_latency_hint">建议延迟 &lt; %1$d ms</string>
+    <string name="car_ui_connected">模拟已连接</string>
+    <string name="car_ui_voltage_label">车辆电池电压\n（建议 &gt;12V）</string>
+    <string name="car_ui_unavailable">--</string>
+    <string name="car_ui_logs_title">远程连接详情</string>
+    <string name="car_ui_log_connected">%1$s   远程连接成功（演示）</string>
+    <string name="car_ui_log_vehicle">%1$s   已读取车辆信息（演示）</string>
+    <string name="car_ui_source_count">来自首页的 count：%1$d</string>
+    <string name="car_ui_demo_online">演示在线</string>
+    <string name="car_ui_message_ready">车辆已连接，可以开始检查。</string>
+    <string name="car_ui_message_ignition">请保持点火开关打开。</string>
+    <string name="car_ui_message_confirmed">好的，已准备就绪。</string>
+    <string name="car_ui_now">刚刚 · 本地</string>
+    <string name="car_ui_message_hint">输入消息（仅本地演示）</string>
+    <string name="car_ui_send">发送</string>
+    <string name="car_ui_quick_message">填入快捷消息</string>
+    <string name="car_ui_avatar">T</string>
+    <string name="car_ui_show_logs">显示日志</string>
+    <string name="car_ui_hide_logs">隐藏日志</string>
+    <string name="car_ui_exit">退出演示</string>
 </resources>

@@ -2,6 +2,7 @@ package com.example.oneclient
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 
@@ -14,7 +15,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            App()
+            App(
+                systemBackHandler = { enabled, onBack ->
+                    BackHandler(enabled = enabled, onBack = onBack)
+                },
+            )
         }
     }
 }

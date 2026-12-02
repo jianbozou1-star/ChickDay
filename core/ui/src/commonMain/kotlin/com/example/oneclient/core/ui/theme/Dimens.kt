@@ -43,6 +43,29 @@ object Dimens {
     const val descriptionMinLines: Int = 4
 }
 
+/** 远程诊断页：横屏连接区 / 聊天区比例与紧凑控件尺寸。 */
+object CarUiDimens {
+    val headerHeight = 48.dp
+    val toolbarHeight = 48.dp
+    val panelGap = 6.dp
+    val panelPadding = 12.dp
+    val panelRadius = 4.dp
+    val borderWidth = 1.dp
+    val topologyIcon = 32.dp
+    val topologyLineHeight = 2.dp
+    val topologyMinHeight = 120.dp
+    val statusDot = 6.dp
+    val avatarSize = 32.dp
+    val composerMinHeight = 40.dp
+    val logMinHeight = 120.dp
+    const val vehiclePaneWeight = 3f
+    const val chatPaneWeight = 2f
+    const val connectorWeight = 0.6f
+    const val portraitVehicleWeight = 1f
+    const val portraitChatWeight = 1f
+    const val bubbleMaxWidthFraction = 0.85f
+}
+
 interface VirtualCHomeDimensSpec {
     val splitMinWidth: Dp
     val panePadding: Dp

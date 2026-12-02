@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import com.example.oneclient.core.ui.res.Res
+import com.example.oneclient.core.ui.res.home_action_diagnostics
 import com.example.oneclient.core.ui.res.home_action_increment
 import com.example.oneclient.core.ui.res.home_count
 import com.example.oneclient.core.ui.res.home_load_more_hint
@@ -87,6 +88,7 @@ internal fun TestHomeCardGrid(
 internal fun TestHomeActions(
     snackbarHostState: SnackbarHostState,
     onIncrementClick: () -> Unit,
+    onOpenDiagnostics: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -110,6 +112,14 @@ internal fun TestHomeActions(
             modifier = Modifier.fillMaxWidth().padding(Dimens.demoActionPadding),
         ) {
             Text(resString(Res.string.home_action_increment))
+        }
+        Button(
+            onClick = onOpenDiagnostics,
+            modifier = Modifier.fillMaxWidth()
+                .padding(horizontal = Dimens.demoActionPadding)
+                .padding(bottom = Dimens.spaceMd),
+        ) {
+            Text(resString(Res.string.home_action_diagnostics))
         }
     }
 }

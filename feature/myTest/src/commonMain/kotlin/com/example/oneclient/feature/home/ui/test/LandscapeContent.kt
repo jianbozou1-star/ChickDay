@@ -23,6 +23,7 @@ internal fun LandscapeContent(
     bottomRefreshState: RefreshLayoutState,
     snackbarHostState: SnackbarHostState,
     onIncrementClick: () -> Unit,
+    onOpenDiagnostics: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -42,6 +43,7 @@ internal fun LandscapeContent(
         TestHomeActions(
             snackbarHostState = snackbarHostState,
             onIncrementClick = onIncrementClick,
+            onOpenDiagnostics = onOpenDiagnostics,
             modifier = Modifier
                 .width(Dimens.demoLandscapeActionsWidth)
                 .align(Alignment.Bottom),

@@ -20,6 +20,7 @@ internal fun PortraitContent(
     bottomRefreshState: RefreshLayoutState,
     snackbarHostState: SnackbarHostState,
     onIncrementClick: () -> Unit,
+    onOpenDiagnostics: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
@@ -36,6 +37,7 @@ internal fun PortraitContent(
         TestHomeActions(
             snackbarHostState = snackbarHostState,
             onIncrementClick = onIncrementClick,
+            onOpenDiagnostics = onOpenDiagnostics,
         )
     }
 }
