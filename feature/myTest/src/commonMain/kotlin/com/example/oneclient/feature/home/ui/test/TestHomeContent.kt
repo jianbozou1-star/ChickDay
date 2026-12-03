@@ -1,10 +1,12 @@
 package com.example.oneclient.feature.home.ui.test
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -118,10 +120,15 @@ internal fun TestHomeActions(
 @Composable
 private fun RefreshLayoutState.TestRefreshHeader(isLoadMore: Boolean = false) {
     val refreshState by getRefreshContentState()
-    PullRefreshHeader(
-        isRefreshing = refreshState == RefreshContentStateEnum.Refreshing,
-        canRefresh = refreshState == RefreshContentStateEnum.Dragging &&
-            abs(getRefreshContentOffset()) >= getRefreshContentThreshold(),
-        isLoadMore = isLoadMore,
-    )
+    // 收起时保持测量高度，仅隐藏内容，避免闪回箭头或干扰组件回弹。
+    Box(modifier = Modifier.fillMaxWidth().height(Dimens.demoRefreshIndicatorHeight)) {
+        if (refreshState != RefreshContentStateEnum.Stop) {
+            PullRefreshHeader(
+                isRefreshing = refreshState == RefreshContentStateEnum.Refreshing,
+                canRefresh = refreshState == RefreshContentStateEnum.Dragging &&
+                    abs(getRefreshContentOffset()) >= getRefreshContentThreshold(),
+                isLoadMore = isLoadMore,
+            )
+        }
+    }
 }
