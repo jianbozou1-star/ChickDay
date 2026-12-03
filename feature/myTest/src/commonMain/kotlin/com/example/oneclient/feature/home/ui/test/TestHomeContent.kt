@@ -3,18 +3,14 @@ package com.example.oneclient.feature.home.ui.test
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -29,9 +25,6 @@ import com.example.oneclient.core.ui.res.Res
 import com.example.oneclient.core.ui.res.home_action_diagnostics
 import com.example.oneclient.core.ui.res.home_action_increment
 import com.example.oneclient.core.ui.res.home_count
-import com.example.oneclient.core.ui.res.home_load_more_hint
-import com.example.oneclient.core.ui.res.home_load_more_loading
-import com.example.oneclient.core.ui.res.home_load_more_release
 import com.example.oneclient.core.ui.res.resString
 import com.example.oneclient.core.ui.theme.Dimens
 import com.lt.compose_views.refresh_layout.RefreshContentStateEnum
@@ -58,7 +51,7 @@ internal fun TestHomeCardGrid(
         topUserEnable = !isLoadingMore,
         bottomUserEnable = !isRefreshing,
         topRefreshContent = { TestRefreshHeader() },
-        bottomRefreshContent = { TestLoadMoreIndicator() },
+        bottomRefreshContent = { TestRefreshHeader(isLoadMore = true) },
     ) {
         LazyVerticalGrid(
             columns = GridCells.Fixed(columnCount),
@@ -123,40 +116,12 @@ internal fun TestHomeActions(
 }
 
 @Composable
-private fun RefreshLayoutState.TestRefreshHeader() {
+private fun RefreshLayoutState.TestRefreshHeader(isLoadMore: Boolean = false) {
     val refreshState by getRefreshContentState()
     PullRefreshHeader(
         isRefreshing = refreshState == RefreshContentStateEnum.Refreshing,
         canRefresh = refreshState == RefreshContentStateEnum.Dragging &&
             abs(getRefreshContentOffset()) >= getRefreshContentThreshold(),
+        isLoadMore = isLoadMore,
     )
-}
-
-@Composable
-private fun RefreshLayoutState.TestLoadMoreIndicator() {
-    val refreshState by getRefreshContentState()
-    val hint = Res.string.home_load_more_hint
-    val message = when (refreshState) {
-        RefreshContentStateEnum.Stop -> hint
-        RefreshContentStateEnum.Refreshing -> {
-            Res.string.home_load_more_loading
-        }
-        RefreshContentStateEnum.Dragging -> {
-            if (abs(getRefreshContentOffset()) >= getRefreshContentThreshold()) {
-                Res.string.home_load_more_release
-            } else {
-                hint
-            }
-        }
-    }
-    Row(
-        modifier = Modifier.fillMaxWidth().height(Dimens.demoRefreshIndicatorHeight),
-        horizontalArrangement = Arrangement.spacedBy(Dimens.spaceSm, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (refreshState == RefreshContentStateEnum.Refreshing) {
-            CircularProgressIndicator(modifier = Modifier.size(Dimens.spaceLg))
-        }
-        Text(text = resString(message), textAlign = TextAlign.Center)
-    }
 }
