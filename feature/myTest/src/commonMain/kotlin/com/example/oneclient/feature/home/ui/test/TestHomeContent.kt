@@ -26,6 +26,7 @@ import com.example.oneclient.core.ui.components.PullRefreshHeader
 import com.example.oneclient.core.ui.res.Res
 import com.example.oneclient.core.ui.res.home_action_diagnostics
 import com.example.oneclient.core.ui.res.home_action_increment
+import com.example.oneclient.core.ui.res.home_action_show_platform
 import com.example.oneclient.core.ui.res.home_count
 import com.example.oneclient.core.ui.res.resString
 import com.example.oneclient.core.ui.theme.Dimens
@@ -81,6 +82,7 @@ internal fun TestHomeCardGrid(
 internal fun TestHomeActions(
     snackbarHostState: SnackbarHostState,
     onIncrementClick: () -> Unit,
+    onShowPlatform: () -> Unit,
     onOpenDiagnostics: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -105,6 +107,14 @@ internal fun TestHomeActions(
             modifier = Modifier.fillMaxWidth().padding(Dimens.demoActionPadding),
         ) {
             Text(resString(Res.string.home_action_increment))
+        }
+        Button(
+            onClick = onShowPlatform,
+            modifier = Modifier.fillMaxWidth()
+                .padding(horizontal = Dimens.demoActionPadding)
+                .padding(bottom = Dimens.spaceMd),
+        ) {
+            Text(resString(Res.string.home_action_show_platform))
         }
         Button(
             onClick = onOpenDiagnostics,

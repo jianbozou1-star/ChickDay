@@ -9,6 +9,7 @@ import com.example.oneclient.feature.home.TestHomeViewModel
 import com.example.oneclient.feature.home.ui.carUi.CarUiScreen
 import com.example.oneclient.feature.home.ui.carUi.CarUiViewModel
 import com.example.oneclient.feature.home.ui.test.TestHomeScreen
+import com.example.oneclient.getPlatformName
 
 /** App 层装配路由与页面；feature 只接收参数和事件，不依赖具体导航实现。 */
 @Composable
@@ -29,6 +30,7 @@ fun AppNavHost(
         when (val route = entry.route) {
             AppRoute.Home -> TestHomeScreen(
                 viewModel = viewModel(viewModelStoreOwner = entry) { TestHomeViewModel(AppGraph.prefs) },
+                platformName = getPlatformName(),
                 onBrowserTitleChanged = onBrowserTitleChanged,
                 onOpenDiagnostics = { count ->
                     router.navigate(AppRoute.RemoteDiagnostics(RemoteDiagnosticsDemo.args(count)))

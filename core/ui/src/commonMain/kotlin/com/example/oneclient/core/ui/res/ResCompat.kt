@@ -35,6 +35,7 @@ private val PREVIEW_TEXT: Map<StringResource, String> = mapOf(
     Res.string.home_count to "计数：3",
     Res.string.home_browser_title to "OneClient - 3",
     Res.string.home_action_increment to "点我 +1",
+    Res.string.home_action_show_platform to "显示当前平台",
     Res.string.home_content_one to "内容 1",
     Res.string.home_content_two to "内容 2",
     Res.string.home_content_item to "内容 1",

@@ -35,4 +35,10 @@
 - [x] `LandscapeContent` 负责左右分栏：左侧双列卡片，右侧操作区；侧栏宽度统一定义在 `Dimens`。
 - [x] 两套布局只接收状态和回调，共用 `TestHomeCardGrid` 与 `TestHomeActions`，不创建 ViewModel 或启动业务任务；本方案取代此前两种方向都使用底部操作区的排布。
 
+## 当前平台提示按钮
+
+- [x] `TestHomeActions` 增加“显示当前平台”按钮，横竖屏共用，通过页面现有 Snackbar 显示平台短提示。
+- [x] `shared` 复用 `getPlatformName()`，通过 `TestHomeScreen.platformName` 传入平台名称；feature 不反向依赖 shared。
+- [x] 当前已配置 Android、Desktop、Web（JS / Wasm）；iOS 尚未配置 target 和平台 actual，接入时需补齐对应实现。
+
 验证范围：按项目规则仅检查相关 diff，不执行编译或测试。

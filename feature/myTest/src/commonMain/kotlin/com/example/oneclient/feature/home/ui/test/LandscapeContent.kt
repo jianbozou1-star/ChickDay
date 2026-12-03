@@ -23,6 +23,7 @@ internal fun LandscapeContent(
     bottomRefreshState: RefreshLayoutState,
     snackbarHostState: SnackbarHostState,
     onIncrementClick: () -> Unit,
+    onShowPlatform: () -> Unit,
     onOpenDiagnostics: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -43,6 +44,7 @@ internal fun LandscapeContent(
         TestHomeActions(
             snackbarHostState = snackbarHostState,
             onIncrementClick = onIncrementClick,
+            onShowPlatform = onShowPlatform,
             onOpenDiagnostics = onOpenDiagnostics,
             modifier = Modifier
                 .width(Dimens.demoLandscapeActionsWidth)

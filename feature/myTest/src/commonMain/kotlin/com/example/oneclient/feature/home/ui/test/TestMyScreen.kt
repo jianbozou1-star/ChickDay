@@ -12,6 +12,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.example.oneclient.core.ui.components.TitleBar
@@ -19,6 +20,7 @@ import com.example.oneclient.core.ui.res.Res
 import com.example.oneclient.core.ui.res.app_name
 import com.example.oneclient.core.ui.res.home_browser_title
 import com.example.oneclient.core.ui.res.home_count
+import com.example.oneclient.core.ui.res.home_platform
 import com.example.oneclient.core.ui.res.resString
 import com.example.oneclient.core.ui.res.title_bar_add
 import com.example.oneclient.core.ui.res.title_bar_refresh
@@ -26,11 +28,13 @@ import com.example.oneclient.core.ui.theme.LocalVirtualCHomeUiSpec
 import com.example.oneclient.feature.home.TestHomeViewModel
 import com.lt.compose_views.refresh_layout.RefreshContentStateEnum
 import com.lt.compose_views.refresh_layout.RefreshLayoutState
+import kotlinx.coroutines.launch
 
 @Composable
 fun TestHomeScreen(
     viewModel: TestHomeViewModel,
     onOpenDiagnostics: (Int) -> Unit,
+    platformName: String,
     onBrowserTitleChanged: (String) -> Unit = {},
 ) {
     val count by viewModel.count.collectAsState()
@@ -39,6 +43,8 @@ fun TestHomeScreen(
     var incrementedCount by remember(viewModel) { mutableStateOf<Int?>(null) }
     val gridState = rememberLazyGridState()
     val snackbarHostState = remember { SnackbarHostState() }
+    val coroutineScope = rememberCoroutineScope()
+    val platformMessage = resString(Res.string.home_platform, platformName)
     val incrementMessage = incrementedCount?.let { resString(Res.string.home_count, it) }
     val browserTitle = resString(
         Res.string.home_browser_title,
@@ -89,6 +95,12 @@ fun TestHomeScreen(
         viewModel.increment()
         incrementedCount = viewModel.count.value
     }
+    val onShowPlatform: () -> Unit = {
+        coroutineScope.launch {
+            snackbarHostState.currentSnackbarData?.dismiss()
+            snackbarHostState.showSnackbar(platformMessage)
+        }
+    }
 
     // 按整页可用区域判断横竖屏，避免标题栏和底部按钮影响宽高比。
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -120,6 +132,7 @@ fun TestHomeScreen(
                     bottomRefreshState = bottomRefreshState,
                     snackbarHostState = snackbarHostState,
                     onIncrementClick = onIncrementClick,
+                    onShowPlatform = onShowPlatform,
                     onOpenDiagnostics = { onOpenDiagnostics(count) },
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                 )
@@ -133,6 +146,7 @@ fun TestHomeScreen(
                     bottomRefreshState = bottomRefreshState,
                     snackbarHostState = snackbarHostState,
                     onIncrementClick = onIncrementClick,
+                    onShowPlatform = onShowPlatform,
                     onOpenDiagnostics = { onOpenDiagnostics(count) },
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                 )
