@@ -24,6 +24,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import com.example.oneclient.core.ui.components.PullRefreshHeader
 import com.example.oneclient.core.ui.res.Res
 import com.example.oneclient.core.ui.res.home_action_diagnostics
 import com.example.oneclient.core.ui.res.home_action_increment
@@ -31,9 +32,6 @@ import com.example.oneclient.core.ui.res.home_count
 import com.example.oneclient.core.ui.res.home_load_more_hint
 import com.example.oneclient.core.ui.res.home_load_more_loading
 import com.example.oneclient.core.ui.res.home_load_more_release
-import com.example.oneclient.core.ui.res.home_refresh_hint
-import com.example.oneclient.core.ui.res.home_refresh_loading
-import com.example.oneclient.core.ui.res.home_refresh_release
 import com.example.oneclient.core.ui.res.resString
 import com.example.oneclient.core.ui.theme.Dimens
 import com.lt.compose_views.refresh_layout.RefreshContentStateEnum
@@ -59,8 +57,8 @@ internal fun TestHomeCardGrid(
         modifier = modifier,
         topUserEnable = !isLoadingMore,
         bottomUserEnable = !isRefreshing,
-        topRefreshContent = { TestRefreshIndicator(isLoadMore = false) },
-        bottomRefreshContent = { TestRefreshIndicator(isLoadMore = true) },
+        topRefreshContent = { TestRefreshHeader() },
+        bottomRefreshContent = { TestLoadMoreIndicator() },
     ) {
         LazyVerticalGrid(
             columns = GridCells.Fixed(columnCount),
@@ -125,17 +123,27 @@ internal fun TestHomeActions(
 }
 
 @Composable
-private fun RefreshLayoutState.TestRefreshIndicator(isLoadMore: Boolean) {
+private fun RefreshLayoutState.TestRefreshHeader() {
     val refreshState by getRefreshContentState()
-    val hint = if (isLoadMore) Res.string.home_load_more_hint else Res.string.home_refresh_hint
+    PullRefreshHeader(
+        isRefreshing = refreshState == RefreshContentStateEnum.Refreshing,
+        canRefresh = refreshState == RefreshContentStateEnum.Dragging &&
+            abs(getRefreshContentOffset()) >= getRefreshContentThreshold(),
+    )
+}
+
+@Composable
+private fun RefreshLayoutState.TestLoadMoreIndicator() {
+    val refreshState by getRefreshContentState()
+    val hint = Res.string.home_load_more_hint
     val message = when (refreshState) {
         RefreshContentStateEnum.Stop -> hint
         RefreshContentStateEnum.Refreshing -> {
-            if (isLoadMore) Res.string.home_load_more_loading else Res.string.home_refresh_loading
+            Res.string.home_load_more_loading
         }
         RefreshContentStateEnum.Dragging -> {
             if (abs(getRefreshContentOffset()) >= getRefreshContentThreshold()) {
-                if (isLoadMore) Res.string.home_load_more_release else Res.string.home_refresh_release
+                Res.string.home_load_more_release
             } else {
                 hint
             }

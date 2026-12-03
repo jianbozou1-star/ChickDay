@@ -21,6 +21,7 @@ object Dimens {
     val demoActionPadding: Dp = 24.dp
     val demoLoadMoreFooterMinHeight: Dp = 128.dp
     val demoRefreshIndicatorHeight: Dp = 64.dp
+    val refreshHeaderIconSize: Dp = 12.dp
     const val demoPortraitColumnCount: Int = 1
     const val demoLandscapeColumnCount: Int = 2
     val demoLandscapeActionsWidth: Dp = 200.dp
@@ -41,6 +42,14 @@ object Dimens {
     const val appointmentDateWheelWeight: Float = 2f
     const val selectionPanelWidthFraction: Float = 0.94f
     const val descriptionMinLines: Int = 4
+}
+
+/** 下拉刷新头的图标方向和旋转周期。 */
+object RefreshHeaderMotion {
+    const val upRotation: Float = 0f
+    const val downRotation: Float = 180f
+    const val fullRotation: Float = 360f
+    const val spinnerDurationMillis: Int = 1000
 }
 
 /** 远程诊断页：横屏连接区 / 聊天区比例与紧凑控件尺寸。 */
