@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import com.example.oneclient.core.ui.components.TitleBar
 import com.example.oneclient.core.ui.res.*
 import com.example.oneclient.core.ui.theme.CarUiColors
 import com.example.oneclient.core.ui.theme.CarUiDimens
@@ -55,20 +56,10 @@ fun CarUiScreen(
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val isLandscape = maxWidth > maxHeight
             Column(modifier = Modifier.fillMaxSize()) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().height(CarUiDimens.headerHeight),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    IconButton(onClick = onBack) {
-                        CarUiIcon(Res.drawable.ic_back, resString(Res.string.remote_back), CarUiColors.text)
-                    }
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleMedium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                TitleBar(
+                    title = title,
+                    onBackClick = onBack,
+                )
                 if (isLandscape) {
                     Row(
                         modifier = Modifier.weight(1f).fillMaxWidth()
