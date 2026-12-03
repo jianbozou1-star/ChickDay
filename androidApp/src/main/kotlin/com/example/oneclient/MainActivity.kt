@@ -16,6 +16,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             App(
+                appExitHandler = AppExitHandler { finishAndRemoveTask() },
                 systemBackHandler = { enabled, onBack ->
                     BackHandler(enabled = enabled, onBack = onBack)
                 },

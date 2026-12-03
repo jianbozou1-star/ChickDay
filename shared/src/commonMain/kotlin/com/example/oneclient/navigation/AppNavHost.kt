@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.oneclient.AppGraph
+import com.example.oneclient.AppExitHandler
 import com.example.oneclient.core.model.RemoteDiagnosticsDemo
 import com.example.oneclient.feature.home.TestHomeViewModel
 import com.example.oneclient.feature.home.ui.carUi.CarUiScreen
@@ -16,6 +17,7 @@ import com.example.oneclient.getPlatformName
 fun AppNavHost(
     onBrowserTitleChanged: (String) -> Unit,
     systemBackHandler: SystemBackHandler,
+    appExitHandler: AppExitHandler?,
 ) {
     val router = viewModel { AppRouter() }
     val stateHolder = rememberSaveableStateHolder()
@@ -32,6 +34,7 @@ fun AppNavHost(
                 viewModel = viewModel(viewModelStoreOwner = entry) { TestHomeViewModel(AppGraph.prefs) },
                 platformName = getPlatformName(),
                 onBrowserTitleChanged = onBrowserTitleChanged,
+                onExitApp = appExitHandler?.let { it::exitApp },
                 onOpenDiagnostics = { count ->
                     router.navigate(AppRoute.RemoteDiagnostics(RemoteDiagnosticsDemo.args(count)))
                 },

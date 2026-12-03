@@ -36,6 +36,7 @@ fun TestHomeScreen(
     onOpenDiagnostics: (Int) -> Unit,
     platformName: String,
     onBrowserTitleChanged: (String) -> Unit = {},
+    onExitApp: (() -> Unit)? = null,
 ) {
     val count by viewModel.count.collectAsState()
     val isRefreshing by viewModel.isRefreshing.collectAsState()
@@ -108,8 +109,8 @@ fun TestHomeScreen(
         Column(modifier = Modifier.fillMaxSize()) {
             TitleBar(
                 title = resString(Res.string.app_name),
-                onBackClick = {},
-                showBackButton = true,
+                onBackClick = { onExitApp?.invoke() },
+                showBackButton = onExitApp != null,
                 showRightText = true,
                 rightText = resString(Res.string.title_bar_add),
                 onRightTextClick = onIncrementClick,

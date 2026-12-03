@@ -20,6 +20,7 @@ import com.example.oneclient.navigation.SystemBackHandler
 fun App(
     onBrowserTitleChanged: (String) -> Unit = {},
     systemBackHandler: SystemBackHandler = { _, _ -> },
+    appExitHandler: AppExitHandler? = null,
 ) {
     OneClientTheme {
         VirtualCHomeUiSpecProvider {
@@ -38,6 +39,7 @@ fun App(
                     AppNavHost(
                         onBrowserTitleChanged = onBrowserTitleChanged,
                         systemBackHandler = systemBackHandler,
+                        appExitHandler = appExitHandler,
                     )
 //                    TestHomeScreen(viewModel {
 //                        DemoViewModel(AppGraph.examples, AppGraph.prefs, createDemoHttpClient())
