@@ -1,5 +1,7 @@
 package com.example.oneclient.core.ui.theme
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -7,41 +9,61 @@ import androidx.compose.ui.unit.dp
  * 全局尺寸令牌：唯一定义处。页面里的间距/图标尺寸一律引用 Dimens，
  * 禁止在 UI 里写裸 dp 数值（含糊语义的 8.dp / 16.dp 满天飞是维护噩梦）。
  */
-object Dimens {
+interface DimensSpec {
     // 间距阶梯
-    val spaceXs: Dp = 4.dp
-    val spaceSm: Dp = 8.dp
-    val spaceMd: Dp = 16.dp
-    val spaceLg: Dp = 32.dp
-    val screenPadding: Dp = 20.dp
-    val fieldSpacing: Dp = 12.dp
-    val demoImageHeight: Dp = 180.dp
-    val demoCardPadding: Dp = 12.dp
-    val demoCardElevation: Dp = 8.dp
-    val demoActionPadding: Dp = 24.dp
-    val demoLoadMoreFooterMinHeight: Dp = 128.dp
-    val demoRefreshIndicatorHeight: Dp = 64.dp
-    val refreshHeaderIconSize: Dp = 12.dp
-    const val demoPortraitColumnCount: Int = 1
-    const val demoLandscapeColumnCount: Int = 2
-    val demoLandscapeActionsWidth: Dp = 200.dp
+    val spaceXs: Dp
+    val spaceSm: Dp
+    val spaceMd: Dp
+    val spaceLg: Dp
+    val screenPadding: Dp
+    val fieldSpacing: Dp
+    val demoImageHeight: Dp
+    val demoCardPadding: Dp
+    val demoCardElevation: Dp
+    val demoActionPadding: Dp
+    val demoLoadMoreFooterMinHeight: Dp
+    val demoRefreshIndicatorHeight: Dp
+    val refreshHeaderIconSize: Dp
+    val demoPortraitColumnCount: Int
+    val demoLandscapeColumnCount: Int
+    val demoLandscapeActionsWidth: Dp
 
     // 组件尺寸
-    val titleBarIconSize: Dp = 24.dp
-    val logoSize: Dp = 96.dp
-    val cardRadius: Dp = 12.dp
-    val shadowCardMinHeight: Dp = 150.dp
-    val primaryButtonHeight: Dp = 52.dp
-    val yearFieldWidth: Dp = 112.dp
-    val cardElevation: Dp = 2.dp
-    val selectionPanelWidth: Dp = 460.dp
-    val selectionArrowSize: Dp = 15.dp
-    val appointmentWheelRowHeight: Dp = 48.dp
-    val appointmentWheelSelectionRadius: Dp = 8.dp
-    const val appointmentWheelVisibleRows: Int = 3
-    const val appointmentDateWheelWeight: Float = 2f
-    const val selectionPanelWidthFraction: Float = 0.94f
-    const val descriptionMinLines: Int = 4
+    val titleBarIconSize: Dp
+    val logoSize: Dp
+    val cardRadius: Dp
+    val shadowCardMinHeight: Dp
+    val primaryButtonHeight: Dp
+    val yearFieldWidth: Dp
+    val cardElevation: Dp
+    val selectionPanelWidth: Dp
+    val selectionArrowSize: Dp
+    val appointmentWheelRowHeight: Dp
+    val appointmentWheelSelectionRadius: Dp
+    val appointmentWheelVisibleRows: Int
+    val appointmentDateWheelWeight: Float
+    val selectionPanelWidthFraction: Float
+    val descriptionMinLines: Int
+}
+
+/** 当前屏幕使用的尺寸令牌；Composable 内的 Dimens.* 会动态读取这里。 */
+val LocalDimens = staticCompositionLocalOf<DimensSpec> { DimensMd }
+
+val Dimens: DimensSpec
+    @Composable get() = LocalDimens.current
+
+/** 逻辑窗口断点，并非设备物理英寸。 */
+object DimensBreakpoints {
+    val mdMinSmallestWidth = 600.dp
+    val xlMinSmallestWidth = 840.dp
+    val xxlMinSmallestWidth = 1080.dp
+}
+
+fun dimensForSmallestWidth(smallestWidth: Dp): DimensSpec = when {
+    smallestWidth < DimensBreakpoints.mdMinSmallestWidth -> DimensXs
+    smallestWidth < DimensBreakpoints.xlMinSmallestWidth -> DimensMd
+    smallestWidth < DimensBreakpoints.xxlMinSmallestWidth -> DimensXl
+    else -> DimensXxl
 }
 
 /** 下拉刷新头的图标方向和旋转周期。 */

@@ -13,8 +13,9 @@ import org.jetbrains.compose.resources.painterResource
 
 enum class VirtualCHomeSize {
     SIX_INCH,
-    EIGHT_INCH,
+    TEN_INCH,
     TWELVE_INCH,
+    FIFTEEN_INCH,
 }
 
 data class VirtualCHomeAssetSet(
@@ -35,16 +36,19 @@ data class VirtualCHomeUiSpec(
 @Composable
 fun virtualCHomeUiSpec(smallestWidth: Dp): VirtualCHomeUiSpec {
     val size = when {
-        smallestWidth <= VirtualCHomeDimens.sixInchTypographyMaxSmallestWidth ->
+        smallestWidth < DimensBreakpoints.mdMinSmallestWidth ->
             VirtualCHomeSize.SIX_INCH
-        smallestWidth <= VirtualCHomeDimens.eightInchTypographyMaxSmallestWidth ->
-            VirtualCHomeSize.EIGHT_INCH
-        else -> VirtualCHomeSize.TWELVE_INCH
+        smallestWidth < DimensBreakpoints.xlMinSmallestWidth ->
+            VirtualCHomeSize.TEN_INCH
+        smallestWidth < DimensBreakpoints.xxlMinSmallestWidth ->
+            VirtualCHomeSize.TWELVE_INCH
+        else -> VirtualCHomeSize.FIFTEEN_INCH
     }
     val typography = when (size) {
         VirtualCHomeSize.SIX_INCH -> VirtualCHomeTypography6Inch
-        VirtualCHomeSize.EIGHT_INCH -> VirtualCHomeTypography8Inch
+        VirtualCHomeSize.TEN_INCH -> VirtualCHomeTypography8Inch
         VirtualCHomeSize.TWELVE_INCH -> VirtualCHomeTypography
+        VirtualCHomeSize.FIFTEEN_INCH -> VirtualCHomeTypography
     }
     return VirtualCHomeUiSpec(
         size = size,
@@ -63,26 +67,26 @@ expect fun rememberVirtualCHomeAssetSet(size: VirtualCHomeSize): VirtualCHomeAss
 
 @Composable
 internal fun commonVirtualCHomeAssetSet(size: VirtualCHomeSize): VirtualCHomeAssetSet {
-    val twelveInch = size == VirtualCHomeSize.TWELVE_INCH
+    val largeAssetSet = size == VirtualCHomeSize.TWELVE_INCH || size == VirtualCHomeSize.FIFTEEN_INCH
     return VirtualCHomeAssetSet(
         homeBackground = painterResource(
-            if (twelveInch) Res.drawable.topremote_home_background_12
+            if (largeAssetSet) Res.drawable.topremote_home_background_12
             else Res.drawable.topremote_home_background,
         ),
         connectionDiagram = painterResource(
-            if (twelveInch) Res.drawable.topremote_connection_diagram_12
+            if (largeAssetSet) Res.drawable.topremote_connection_diagram_12
             else Res.drawable.topremote_connection_diagram,
         ),
         connectionReload = painterResource(
-            if (twelveInch) Res.drawable.topremote_connection_reload_12
+            if (largeAssetSet) Res.drawable.topremote_connection_reload_12
             else Res.drawable.topremote_connection_reload,
         ),
         orderEmpty = painterResource(
-            if (twelveInch) Res.drawable.topremote_order_empty_12
+            if (largeAssetSet) Res.drawable.topremote_order_empty_12
             else Res.drawable.topremote_order_empty,
         ),
         orderMore = painterResource(
-            if (twelveInch) Res.drawable.topremote_order_more_12
+            if (largeAssetSet) Res.drawable.topremote_order_more_12
             else Res.drawable.topremote_order_more,
         ),
     )
@@ -93,6 +97,7 @@ fun VirtualCHomeUiSpecProvider(content: @Composable () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val smallestWidth = minOf(maxWidth, maxHeight)
         CompositionLocalProvider(
+            LocalDimens provides dimensForSmallestWidth(smallestWidth),
             LocalVirtualCHomeUiSpec provides virtualCHomeUiSpec(smallestWidth),
             content = content,
         )
