@@ -29,4 +29,26 @@
     <string name="chick_day_streak_count">连续打卡</string>
     <string name="chick_day_total_count">累计打卡</string>
     <string name="chick_day_check_in_reminder">每日打卡提醒</string>
+    <string name="chick_day_calendar_title">打卡日历</string>
+    <string name="chick_day_calendar_month">%1$d年%2$d月</string>
+    <string name="chick_day_calendar_previous">上一月</string>
+    <string name="chick_day_calendar_next">下一月</string>
+    <string name="chick_day_calendar_previous_arrow">‹</string>
+    <string name="chick_day_calendar_next_arrow">›</string>
+    <string name="chick_day_calendar_checked">已打卡</string>
+    <string name="chick_day_calendar_unchecked">未打卡</string>
+    <string name="chick_day_calendar_total">总天数</string>
+    <string name="chick_day_calendar_today">今天</string>
+    <string name="chick_day_calendar_monday">一</string>
+    <string name="chick_day_calendar_tuesday">二</string>
+    <string name="chick_day_calendar_wednesday">三</string>
+    <string name="chick_day_calendar_thursday">四</string>
+    <string name="chick_day_calendar_friday">五</string>
+    <string name="chick_day_calendar_saturday">六</string>
+    <string name="chick_day_calendar_sunday">日</string>
+    <string name="chick_day_calendar_check_time">✓ %1$s</string>
+    <string name="chick_day_calendar_read_error">无法读取本地打卡记录，请重试</string>
+    <string name="chick_day_calendar_retry">重试</string>
+    <string name="chick_day_calendar_day_description">%1$s，%2$s</string>
+    <string name="chick_day_calendar_record_description">%1$s，已打卡，%2$s</string>
 </resources>
