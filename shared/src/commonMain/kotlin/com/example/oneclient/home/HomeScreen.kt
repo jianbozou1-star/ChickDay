@@ -1,7 +1,6 @@
 package com.example.oneclient.home
 
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -27,7 +26,7 @@ private enum class HomeTab(
     CheckIn(Res.string.chick_day_tab_open, Res.string.chick_day_check_in_title, Res.drawable.chick_day_open),
     Calendar(Res.string.chick_day_tab_calendar, Res.string.chick_day_calendar_title, Res.drawable.chick_day_calendar),
     Records(Res.string.chick_day_tab_records, Res.string.chick_day_statistics_title, Res.drawable.chick_day_records),
-    Menu(Res.string.chick_day_tab_menu, Res.string.chick_day_tab_menu, Res.drawable.chick_day_menu),
+    Menu(Res.string.chick_day_tab_menu, Res.string.chick_day_menu_title, Res.drawable.chick_day_menu),
 }
 
 @Composable
@@ -45,16 +44,8 @@ fun HomeScreen(
         topBar = {
             HomeTitleBar(
                 titleResource = selectedTab.titleResource,
-                containerColor = if (selectedTab == HomeTab.Calendar || selectedTab == HomeTab.Records) {
-                    CheckInCalendarColors.primary
-                } else {
-                    MaterialTheme.colorScheme.surface
-                },
-                titleContentColor = if (selectedTab == HomeTab.Calendar || selectedTab == HomeTab.Records) {
-                    CheckInCalendarColors.onPrimary
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                },
+                containerColor = CheckInCalendarColors.primary,
+                titleContentColor = CheckInCalendarColors.onPrimary,
             )
         },
         bottomBar = {

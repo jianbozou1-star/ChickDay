@@ -12,7 +12,7 @@
     <string name="chick_day_tab_open">打卡</string>
     <string name="chick_day_tab_calendar">日历</string>
     <string name="chick_day_tab_records">统计</string>
-    <string name="chick_day_tab_menu">菜单列表</string>
+    <string name="chick_day_tab_menu">点菜</string>
     <string name="chick_day_check_in_title">每日打卡</string>
     <string name="chick_day_open_empty">打卡页面</string>
     <string name="chick_day_open_description">从这里开启新的一天</string>
@@ -67,4 +67,20 @@
     <string name="chick_day_statistics_weekday">周%1$s</string>
     <string name="chick_day_statistics_checked_mark">✓</string>
     <string name="chick_day_statistics_unchecked_mark">—</string>
+    <string name="chick_day_menu_title">点菜</string>
+    <string name="chick_day_menu_heading">菜单</string>
+    <string name="chick_day_menu_orders">所有订单</string>
+    <string name="chick_day_menu_notification_open">通知已开</string>
+    <string name="chick_day_menu_add_item">+ 添加菜品</string>
+    <string name="chick_day_menu_add">+ 添加</string>
+    <string name="chick_day_menu_category_all">全部</string>
+    <string name="chick_day_menu_category_hot">热菜</string>
+    <string name="chick_day_menu_category_cold">凉菜</string>
+    <string name="chick_day_menu_item_name">小龙虾</string>
+    <string name="chick_day_menu_item_price">¥2</string>
+    <string name="chick_day_menu_item_description">食材配比（3斤小龙虾，家用黄金量）</string>
+    <string name="chick_day_menu_item_ingredients">清水小龙虾 1500g</string>
+    <string name="chick_day_menu_item_seasoning">生姜 1 大块、大蒜两头、洋葱半个、干辣椒一把、花椒适量</string>
+    <string name="chick_day_menu_item_steps">清洗处理后焯水，加入香料和调味料，小火焖煮至入味</string>
+    <string name="chick_day_menu_account">当前账号：%1$s</string>
 </resources>
