@@ -7,3 +7,13 @@ build/
 local.properties
 .kotlin/
 .workbuddy/
+
+# 本地令牌与网页发布产物（不入库）
+webApp/github-token.local
+docs/index.html
+docs/styles.css
+docs/webApp.js
+docs/webApp.js.LICENSE.txt
+docs/webApp.js.map
+docs/*.wasm
+docs/composeResources/
