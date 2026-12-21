@@ -18,7 +18,7 @@ internal fun HomeTitleBar(
     titleContentColor: Color = MaterialTheme.colorScheme.onSurface,
 ) {
     CenterAlignedTopAppBar(
-        title = { Text(stringResource(titleResource)) },
+        title = { Text(stringResource(titleResource), style = MaterialTheme.typography.titleMedium) },
         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
             containerColor = containerColor,
             titleContentColor = titleContentColor,

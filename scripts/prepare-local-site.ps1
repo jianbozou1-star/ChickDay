@@ -25,12 +25,16 @@ if (-not (Test-Path $target)) {
 Copy-Item -Path (Join-Path $source "*") -Destination $target -Recurse -Force
 
 $indexPath = Join-Path $target "index.html"
-$html = Get-Content $indexPath -Raw
-if ($html -notmatch "__GITHUB_TOKEN__") {
+# Read/write as UTF-8 explicitly. Get-Content -Raw / Set-Content -Encoding UTF8
+# on Windows PowerShell 5.1 mangles non-ASCII text (BOM + ANSI decode), which
+# corrupts Chinese string literals in the JS and breaks the page.
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+$html = [System.IO.File]::ReadAllText($indexPath, [System.Text.Encoding]::UTF8)
+if (-not $html.Contains("__GITHUB_TOKEN__")) {
     throw "Placeholder __GITHUB_TOKEN__ not found in $indexPath . It may already be replaced."
 }
 $html = $html.Replace("__GITHUB_TOKEN__", $token)
-Set-Content -Path $indexPath -Value $html -Encoding UTF8
+[System.IO.File]::WriteAllText($indexPath, $html, $utf8NoBom)
 
 Write-Output "Local site prepared at: $target"
 Write-Output "Token is written only to local files and is not tracked by Git."
