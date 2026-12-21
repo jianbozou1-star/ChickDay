@@ -86,7 +86,10 @@
     <string name="chick_day_dish_name_label">菜品名称</string>
     <string name="chick_day_dish_editor_title">添加菜品</string>
     <string name="chick_day_dish_description_label">菜品描述</string>
+    <string name="chick_day_dish_price_label">菜品价格</string>
+    <string name="chick_day_dish_category_label">菜品分类</string>
     <string name="chick_day_dish_choose_image">选择菜品图片</string>
     <string name="chick_day_dish_cancel">取消</string>
     <string name="chick_day_dish_save">保存菜品</string>
+    <string name="chick_day_menu_no_dish">暂无菜品</string>
 </resources>

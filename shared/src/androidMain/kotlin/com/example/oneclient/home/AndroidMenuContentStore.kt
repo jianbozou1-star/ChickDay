@@ -20,7 +20,11 @@ import com.example.oneclient.core.ui.res.chick_day_menu_orders
 import org.jetbrains.compose.resources.stringResource
 
 private class FixedMenuContentStore(private val content: MenuContent) : MenuContentStore {
-    override fun read(): MenuContent = content
+    private val dishes = content.dishes.toMutableList()
+    override fun read(): MenuContent = content.copy(dishes = dishes.toList())
+    override fun addDish(dish: Dish) {
+        dishes.add(dish)
+    }
 }
 
 @Composable
@@ -34,13 +38,18 @@ actual fun rememberMenuContentStore(): MenuContentStore {
         categoryAll = stringResource(Res.string.chick_day_menu_category_all),
         categoryHot = stringResource(Res.string.chick_day_menu_category_hot),
         categoryCold = stringResource(Res.string.chick_day_menu_category_cold),
-        itemName = stringResource(Res.string.chick_day_menu_item_name),
-        itemPrice = stringResource(Res.string.chick_day_menu_item_price),
-        itemDescription = stringResource(Res.string.chick_day_menu_item_description),
-        itemIngredients = stringResource(Res.string.chick_day_menu_item_ingredients),
-        itemSeasoning = stringResource(Res.string.chick_day_menu_item_seasoning),
-        itemSteps = stringResource(Res.string.chick_day_menu_item_steps),
-        image = "",
+        dishes = listOf(
+            Dish(
+                name = stringResource(Res.string.chick_day_menu_item_name),
+                price = stringResource(Res.string.chick_day_menu_item_price),
+                description = stringResource(Res.string.chick_day_menu_item_description),
+                ingredients = stringResource(Res.string.chick_day_menu_item_ingredients),
+                seasoning = stringResource(Res.string.chick_day_menu_item_seasoning),
+                steps = stringResource(Res.string.chick_day_menu_item_steps),
+                image = "",
+                category = DishCategory.HOT,
+            )
+        ),
     )
     return remember(content) { FixedMenuContentStore(content) }
 }

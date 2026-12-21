@@ -37,6 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import com.example.oneclient.core.ui.res.Res
 import com.example.oneclient.core.ui.res.chick_day_logout
 import com.example.oneclient.core.ui.res.chick_day_menu_account
+import com.example.oneclient.core.ui.res.chick_day_menu_no_dish
 import com.example.oneclient.core.ui.res.chick_day_storage_error
 import com.example.oneclient.core.ui.theme.Dimens
 import com.example.oneclient.core.ui.theme.MenuColors
@@ -56,10 +57,16 @@ internal fun MenuPage(
     onLogout: () -> Unit,
     onAddDish: () -> Unit,
 ) {
-    val content = rememberMenuContentStore().read()
+    val store = rememberMenuContentStore()
+    val content = store.read()
     var selectedCategoryIndex by rememberSaveable { mutableIntStateOf(0) }
-    val categories = MenuCategory.entries
     val categoryLabels = listOf(content.categoryAll, content.categoryHot, content.categoryCold)
+
+    val visibleDishes = when (selectedCategoryIndex) {
+        MenuCategory.Hot.ordinal -> content.dishes.filter { it.category == DishCategory.HOT }
+        MenuCategory.Cold.ordinal -> content.dishes.filter { it.category == DishCategory.COLD }
+        else -> content.dishes
+    }
 
     Column(
         modifier = Modifier.fillMaxSize().background(MenuColors.background)
@@ -86,7 +93,7 @@ internal fun MenuPage(
                 MenuHeaderButton(content.addItem, MenuColors.addButton, MaterialTheme.colorScheme.onPrimary, onAddDish)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(Dimens.spaceMd)) {
-                categories.indices.forEach { index ->
+                MenuCategory.entries.indices.forEach { index ->
                     val selected = selectedCategoryIndex == index
                     Button(
                         onClick = { selectedCategoryIndex = index },
@@ -101,14 +108,14 @@ internal fun MenuPage(
                     }
                 }
             }
-            if (selectedCategoryIndex != MenuCategory.Cold.ordinal) {
-                MenuItemCard(content)
-            } else {
+            if (visibleDishes.isEmpty()) {
                 Text(
-                    content.categoryCold,
+                    stringResource(Res.string.chick_day_menu_no_dish),
                     modifier = Modifier.fillMaxWidth().padding(Dimens.spaceLg),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            } else {
+                visibleDishes.forEach { dish -> MenuItemCard(dish, content.add) }
             }
             MenuAccountCard(phoneNumber, error, onLogout)
         }
@@ -137,7 +144,7 @@ private fun MenuHeaderButton(
 }
 
 @Composable
-private fun MenuItemCard(content: MenuContent) {
+private fun MenuItemCard(dish: Dish, addLabel: String) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MenuColors.panel),
@@ -146,13 +153,13 @@ private fun MenuItemCard(content: MenuContent) {
         Column(modifier = Modifier.fillMaxWidth().padding(Dimens.spaceLg)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    content.itemName,
+                    dish.name,
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    content.itemPrice,
+                    dish.price,
                     color = MenuColors.price,
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
@@ -173,7 +180,7 @@ private fun MenuItemCard(content: MenuContent) {
                         .background(MenuColors.imagePlaceholder),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(content.itemName.take(1), color = MenuColors.accent, style = MaterialTheme.typography.headlineMedium)
+                    Text(dish.name.take(1), color = MenuColors.accent, style = MaterialTheme.typography.headlineMedium)
                 }
                 Button(
                     onClick = {},
@@ -181,13 +188,13 @@ private fun MenuItemCard(content: MenuContent) {
                     shape = RoundedCornerShape(MenuDimens.itemButtonHeight),
                     colors = ButtonDefaults.buttonColors(containerColor = MenuColors.addButton),
                 ) {
-                    Text(content.add, maxLines = 1)
+                    Text(addLabel, maxLines = 1)
                 }
             }
-            Text(content.itemDescription, style = MaterialTheme.typography.titleMedium)
-            Text(content.itemIngredients, modifier = Modifier.padding(top = Dimens.spaceSm), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(content.itemSeasoning, modifier = Modifier.padding(top = Dimens.spaceSm), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(content.itemSteps, modifier = Modifier.padding(top = Dimens.spaceSm), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(dish.description, style = MaterialTheme.typography.titleMedium)
+            Text(dish.ingredients, modifier = Modifier.padding(top = Dimens.spaceSm), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(dish.seasoning, modifier = Modifier.padding(top = Dimens.spaceSm), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(dish.steps, modifier = Modifier.padding(top = Dimens.spaceSm), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

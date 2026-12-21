@@ -13,64 +13,240 @@
         owner: "jianbozou1-star",
         repo: "ChickDay",
         branch: "main",
-        path: "data/check-in-records.txt",
-        token: "__GITHUB_TOKEN__"
+        recordsPath: "data/check-in-records.txt",
+        menuPath: "data/menu.json",
+        imageDir: "img"
     };
-    var apiUrl = "https://api.github.com/repos/" + config.owner + "/" + config.repo + "/contents/" + config.path;
-    var rawUrl = "https://raw.githubusercontent.com/" + config.owner + "/" + config.repo + "/" + config.branch + "/" + config.path;
+    var TOKEN_KEY = "chickDayGithubToken";
+    var TIMEOUT_MS = 8000;
+    // Token is embedded at publish time by scripts/prepare-local-site.ps1.
+    // localStorage takes priority so a re-entered token survives an expired embedded one.
+    var EMBEDDED_TOKEN = "__GITHUB_TOKEN__";
+    var token = "";
+    try { token = localStorage.getItem(TOKEN_KEY) || ""; } catch (e) {}
+    if (!token && EMBEDDED_TOKEN.indexOf("github_pat_") === 0) {
+        token = EMBEDDED_TOKEN;
+    }
 
-    window.chickDayRecords = "";
+    function apiUrl(path) {
+        return "https://api.github.com/repos/" + config.owner + "/" + config.repo +
+            "/contents/" + path.split("/").map(encodeURIComponent).join("/");
+    }
+    function rawUrl(path) {
+        return "https://raw.githubusercontent.com/" + config.owner + "/" + config.repo +
+            "/" + config.branch + "/" + path.split("/").map(encodeURIComponent).join("/");
+    }
 
-    window.chickDaySaveRecords = async function (text) {
-        window.chickDayRecords = text;
-        var headers = {
-            "Authorization": "Bearer " + config.token,
+    async function fetchTimeout(url, options, timeoutMs) {
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, timeoutMs || TIMEOUT_MS);
+        try {
+            options = options || {};
+            options.signal = controller.signal;
+            return await fetch(url, options);
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    function ensureToken() {
+        if (token) return true;
+        var input = window.prompt(
+            "首次使用需要 GitHub 令牌（Personal Access Token，需仓库 Contents 读写权限）。\n" +
+            "只需输入一次，保存在当前浏览器本地，不会上传到任何服务器。",
+            ""
+        );
+        if (input && input.trim()) {
+            token = input.trim();
+            try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+            return true;
+        }
+        return false;
+    }
+
+    function authHeaders() {
+        return {
+            "Authorization": "Bearer " + token,
             "Accept": "application/vnd.github+json",
             "Content-Type": "application/json"
         };
+    }
+
+    async function readFile(path) {
+        try {
+            var response = await fetchTimeout(rawUrl(path) + "?t=" + Date.now(), { cache: "no-store" });
+            if (response.ok) return await response.text();
+        } catch (error) {
+            console.error("读取 GitHub 文件失败", path, error);
+        }
+        return null;
+    }
+
+    async function writeFile(path, text, message) {
+        if (!ensureToken()) return false;
+        var headers = authHeaders();
         var sha = null;
         try {
-            var current = await fetch(apiUrl + "?ref=" + config.branch, { headers: headers });
-            if (current.ok) {
-                sha = (await current.json()).sha;
+            var current = await fetchTimeout(apiUrl(path) + "?ref=" + config.branch, { headers: headers });
+            if (current.ok) sha = (await current.json()).sha;
+            else if (current.status === 401 || current.status === 403) {
+                token = "";
+                try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+                if (!ensureToken()) return false;
+                headers = authHeaders();
+                var retry = await fetchTimeout(apiUrl(path) + "?ref=" + config.branch, { headers: headers });
+                if (retry.ok) sha = (await retry.json()).sha;
             }
         } catch (error) {
-            console.error("读取 GitHub 打卡记录失败", error);
+            console.error("读取 GitHub 文件 SHA 失败", path, error);
         }
         var body = {
-            message: "更新打卡记录",
+            message: message,
             content: btoa(unescape(encodeURIComponent(text))),
             branch: config.branch
         };
-        if (sha) {
-            body.sha = sha;
-        }
+        if (sha) body.sha = sha;
         try {
-            var response = await fetch(apiUrl, {
+            var response = await fetchTimeout(apiUrl(path), {
                 method: "PUT",
                 headers: headers,
                 body: JSON.stringify(body)
             });
             if (!response.ok) {
-                console.error("保存打卡记录失败", await response.text());
+                console.error("保存 GitHub 文件失败", path, await response.text());
+                return false;
             }
+            return true;
         } catch (error) {
-            console.error("保存打卡记录失败", error);
+            console.error("保存 GitHub 文件失败", path, error);
+            return false;
+        }
+    }
+
+    // ---------- Check-in records ----------
+    window.chickDayRecords = "";
+    window.chickDaySaveRecords = async function (text) {
+        window.chickDayRecords = text;
+        await writeFile(config.recordsPath, text, "更新打卡记录");
+    };
+
+    // ---------- Menu text and dishes ----------
+    var defaultDish = {
+        name: "\u5c0f\u9f99\u867e", price: "\u00a52",
+        description: "\u98df\u6750\u914d\u6bd4\uff083\u65a4\u5c0f\u9f99\u867e\uff0c\u5bb6\u7528\u9ec4\u91d1\u91cf\uff09",
+        ingredients: "\u6e05\u6c34\u5c0f\u9f99\u867e 1500g",
+        seasoning: "\u751f\u59dc 1 \u5927\u5757\u3001\u5927\u8c41\u4e24\u5934\u3001\u6d0b\u8471\u534a\u4e2a\u3001\u5e72\u8fa3\u6912\u4e00\u628a\u3001\u82b1\u6912\u9002\u91cf",
+        steps: "\u6e05\u6d17\u5904\u7406\u540e\u70eb\u6c34\uff0c\u52a0\u5165\u9999\u6599\u548c\u8c03\u5473\u6599\uff0c\u5c0f\u706b\u95f7\u716e\u81f3\u5165\u5473",
+        image: "", category: "hot"
+    };
+    var defaultMenu = {
+        heading: "\u83dc\u5355", orders: "\u6240\u6709\u8ba2\u5355",
+        notification: "\u901a\u77e5\u5df2\u5f00", addItem: "+ \u6dfb\u52a0\u83dc\u54c1", add: "+ \u6dfb\u52a0",
+        categoryAll: "\u5168\u90e8", categoryHot: "\u70ed\u83dc", categoryCold: "\u51c9\u83dc",
+        dishes: [defaultDish]
+    };
+    window.chickDayMenuText = defaultMenu;
+
+    function normalizeMenu(data) {
+        var menu = Object.assign({}, defaultMenu, data || {});
+        if (!Array.isArray(menu.dishes) || menu.dishes.length === 0) {
+            menu.dishes = [Object.assign({}, defaultDish)];
+        }
+        menu.dishes = menu.dishes.map(function (d) {
+            return Object.assign({}, defaultDish, d || {});
+        });
+        return menu;
+    }
+
+    window.chickDayLoadMenuText = async function () {
+        var text = await readFile(config.menuPath);
+        if (text) {
+            try {
+                window.chickDayMenuText = normalizeMenu(JSON.parse(text));
+            } catch (error) {
+                console.error("解析菜单文案失败", error);
+            }
+        }
+        return window.chickDayMenuText;
+    };
+
+    window.chickDaySaveMenuText = async function (text) {
+        await writeFile(config.menuPath, text, "更新菜单文案");
+    };
+
+    window.chickDayDishCount = function () {
+        var dishes = window.chickDayMenuText.dishes;
+        return String(Array.isArray(dishes) ? dishes.length : 0);
+    };
+
+    window.chickDayDishField = function (index, field) {
+        var dishes = window.chickDayMenuText.dishes;
+        if (!Array.isArray(dishes) || !dishes[index]) return "";
+        var value = dishes[index][field];
+        return value == null ? "" : String(value);
+    };
+
+    window.chickDayAddDish = async function (name, price, description, ingredients, seasoning, steps, image, category) {
+        if (!Array.isArray(window.chickDayMenuText.dishes)) {
+            window.chickDayMenuText.dishes = [];
+        }
+        window.chickDayMenuText.dishes.push({
+            name: name, price: price, description: description,
+            ingredients: ingredients, seasoning: seasoning, steps: steps,
+            image: image, category: category
+        });
+        await window.chickDaySaveMenuText(JSON.stringify(window.chickDayMenuText));
+    };
+
+    // ---------- Images (GitHub img/ directory) ----------
+    window.chickDayImageUrl = function (name) {
+        if (!name) return "";
+        return rawUrl(config.imageDir + "/" + name);
+    };
+
+    window.chickDayUploadImage = async function (file) {
+        if (!ensureToken()) return "";
+        var name = Date.now() + "-" + (file.name || "image");
+        try {
+            var base64 = await new Promise(function (resolve, reject) {
+                var reader = new FileReader();
+                reader.onload = function () {
+                    resolve(String(reader.result).split(",")[1] || "");
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+            var response = await fetchTimeout(apiUrl(config.imageDir + "/" + name), {
+                method: "PUT",
+                headers: authHeaders(),
+                body: JSON.stringify({
+                    message: "上传图片 " + name,
+                    content: base64,
+                    branch: config.branch
+                })
+            });
+            if (!response.ok) {
+                console.error("上传图片失败", await response.text());
+                return "";
+            }
+            return name;
+        } catch (error) {
+            console.error("上传图片失败", error);
+            return "";
         }
     };
 
-    async function start() {
-        try {
-            var response = await fetch(rawUrl, { cache: "no-store" });
-            if (response.ok) {
-                window.chickDayRecords = await response.text();
-            }
-        } catch (error) {
-            console.error("读取 GitHub 打卡记录失败", error);
-        }
+    function loadApp() {
         var script = document.createElement("script");
         script.src = "webApp.js";
         document.body.appendChild(script);
+    }
+
+    async function start() {
+        var text = await readFile(config.recordsPath);
+        if (text) window.chickDayRecords = text;
+        await window.chickDayLoadMenuText();
+        loadApp();
     }
 
     start();

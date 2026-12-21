@@ -34,9 +34,36 @@ internal fun DishEditorPage(
     onBack: () -> Unit,
 ) {
     var name by rememberSaveable { mutableStateOf("") }
+    var price by rememberSaveable { mutableStateOf("") }
     var description by rememberSaveable { mutableStateOf("") }
+    var isHot by rememberSaveable { mutableStateOf(true) }
     var imageName by rememberSaveable { mutableStateOf("") }
-    val pickImage = rememberImagePicker { imageName = it.name }
+    var imageUrl by rememberSaveable { mutableStateOf("") }
+    val pickImage = rememberImagePicker { selection ->
+        imageName = selection.name
+        imageUrl = selection.url
+    }
+    val store = rememberMenuContentStore()
+
+    fun saveDish() {
+        if (name.isBlank()) {
+            onBack()
+            return
+        }
+        store.addDish(
+            Dish(
+                name = name,
+                price = price,
+                description = description,
+                ingredients = "",
+                seasoning = "",
+                steps = "",
+                image = imageUrl,
+                category = if (isHot) DishCategory.HOT else DishCategory.COLD,
+            )
+        )
+        onBack()
+    }
 
     Column(
         modifier = Modifier.fillMaxSize().background(MenuColors.background)
@@ -55,12 +82,36 @@ internal fun DishEditorPage(
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
+                value = price,
+                onValueChange = { price = it },
+                label = { Text(stringResource(Res.string.chick_day_dish_price_label)) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            OutlinedTextField(
                 value = description,
                 onValueChange = { description = it },
                 label = { Text(stringResource(Res.string.chick_day_dish_description_label)) },
                 minLines = 4,
                 modifier = Modifier.fillMaxWidth(),
             )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(Dimens.spaceMd),
+            ) {
+                OutlinedButton(
+                    onClick = { isHot = true },
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(stringResource(Res.string.chick_day_menu_category_hot))
+                }
+                OutlinedButton(
+                    onClick = { isHot = false },
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(stringResource(Res.string.chick_day_menu_category_cold))
+                }
+            }
             OutlinedButton(onClick = pickImage, modifier = Modifier.fillMaxWidth().heightIn(min = Dimens.primaryButtonHeight)) {
                 Text(imageName.ifBlank { stringResource(Res.string.chick_day_dish_choose_image) })
             }
@@ -71,7 +122,7 @@ internal fun DishEditorPage(
                 OutlinedButton(onClick = onBack, modifier = Modifier.weight(1f)) {
                     Text(stringResource(Res.string.chick_day_dish_cancel))
                 }
-                Button(onClick = onBack, modifier = Modifier.weight(1f)) {
+                Button(onClick = { saveDish() }, modifier = Modifier.weight(1f)) {
                     Text(stringResource(Res.string.chick_day_dish_save))
                 }
             }
