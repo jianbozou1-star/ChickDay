@@ -4,24 +4,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import kotlinx.browser.window
 
-private const val recordsKey = "chick_day_check_in_records"
 private const val recordSeparator = "\n"
 private const val fieldSeparator = "|"
 
 private class BrowserCheckInRecordStore : CheckInRecordStore {
-    override fun readRecords(): List<CheckInRecord> = window.localStorage.getItem(recordsKey)
-        ?.split(recordSeparator)
-        ?.mapNotNull { value ->
+    private val browserWindow = window.asDynamic()
+
+    override fun readRecords(): List<CheckInRecord> = (browserWindow.chickDayRecords as? String).orEmpty()
+        .split(recordSeparator)
+        .mapNotNull { value ->
             val fields = value.split(fieldSeparator)
             fields.takeIf { it.size == 2 }?.let { CheckInRecord(it[0], it[1]) }
         }
-        .orEmpty()
+        .filter { it.date.isNotBlank() }
 
     override fun addRecord(record: CheckInRecord) {
-        window.localStorage.setItem(
-            recordsKey,
-            (readRecords() + record).joinToString(recordSeparator) { "${it.date}$fieldSeparator${it.time}" },
-        )
+        val text = (readRecords() + record).joinToString(recordSeparator) { "${it.date}$fieldSeparator${it.time}" }
+        browserWindow.chickDaySaveRecords(text)
     }
 }
 
