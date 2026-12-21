@@ -17,3 +17,4 @@ docs/webApp.js.LICENSE.txt
 docs/webApp.js.map
 docs/*.wasm
 docs/composeResources/
+deploy-web/

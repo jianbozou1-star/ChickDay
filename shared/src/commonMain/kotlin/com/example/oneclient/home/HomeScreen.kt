@@ -8,6 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.example.oneclient.core.ui.res.*
@@ -38,12 +39,13 @@ fun HomeScreen(
 ) {
     val tabs = HomeTab.entries
     var selectedTabIndex by rememberSaveable(phoneNumber) { mutableIntStateOf(0) }
+    var showDishEditor by rememberSaveable(phoneNumber) { mutableStateOf(false) }
     val selectedTab = tabs[selectedTabIndex]
 
     Scaffold(
         topBar = {
             HomeTitleBar(
-                titleResource = selectedTab.titleResource,
+                titleResource = if (showDishEditor) Res.string.chick_day_dish_editor_title else selectedTab.titleResource,
                 containerColor = CheckInCalendarColors.primary,
                 titleContentColor = CheckInCalendarColors.onPrimary,
             )
@@ -65,7 +67,11 @@ fun HomeScreen(
             HomeTab.CheckIn -> CheckInPage(paddingValues, checkInRecordStore)
             HomeTab.Calendar -> CalendarPage(paddingValues, checkInRecordStore)
             HomeTab.Records -> RecordsPage(paddingValues, checkInRecordStore)
-            HomeTab.Menu -> MenuPage(paddingValues, phoneNumber, error, onLogout)
+            HomeTab.Menu -> if (showDishEditor) {
+                DishEditorPage(paddingValues, onBack = { showDishEditor = false })
+            } else {
+                MenuPage(paddingValues, phoneNumber, error, onLogout, onAddDish = { showDishEditor = true })
+            }
         }
     }
 }

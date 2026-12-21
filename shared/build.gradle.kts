@@ -15,6 +15,9 @@ kotlin {
         compilerOptions { jvmTarget = JvmTarget.JVM_11 }
     }
     sourceSets {
+        androidMain.dependencies {
+            implementation(libs.androidx.activity.compose)
+        }
         commonMain.dependencies {
             implementation(project(":core:model"))
             implementation(project(":core:ui"))

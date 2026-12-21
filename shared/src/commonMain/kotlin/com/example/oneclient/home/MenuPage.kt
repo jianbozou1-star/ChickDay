@@ -54,6 +54,7 @@ internal fun MenuPage(
     phoneNumber: String,
     error: LoginError?,
     onLogout: () -> Unit,
+    onAddDish: () -> Unit,
 ) {
     var selectedCategoryIndex by rememberSaveable { mutableIntStateOf(0) }
     val categories = MenuCategory.entries
@@ -80,7 +81,7 @@ internal fun MenuPage(
                 )
                 MenuHeaderButton(Res.string.chick_day_menu_orders, MenuColors.panel)
                 MenuHeaderButton(Res.string.chick_day_menu_notification_open, MenuColors.notification, MenuColors.notificationText)
-                MenuHeaderButton(Res.string.chick_day_menu_add_item, MenuColors.addButton, MaterialTheme.colorScheme.onPrimary)
+                MenuHeaderButton(Res.string.chick_day_menu_add_item, MenuColors.addButton, MaterialTheme.colorScheme.onPrimary, onAddDish)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(Dimens.spaceMd)) {
                 categories.forEachIndexed { index, category ->
@@ -117,9 +118,10 @@ private fun MenuHeaderButton(
     label: StringResource,
     background: Color,
     contentColor: Color? = null,
+    onClick: () -> Unit = {},
 ) {
     Button(
-        onClick = {},
+        onClick = onClick,
         modifier = Modifier.height(MenuDimens.headerButtonHeight),
         shape = RoundedCornerShape(MenuDimens.headerButtonHeight),
         colors = ButtonDefaults.buttonColors(

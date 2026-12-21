@@ -1,0 +1,5 @@
+appId: wbapp_9mb19xLhf79ntfqf9AmMMC
+name: ChickDay打卡网页
+localDir: D:\flutter\kmpProject\ChickDay\docs
+appType: web
+entryHtml: index.html
