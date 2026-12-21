@@ -1,0 +1,24 @@
+<resources>
+    <string name="chick_day_app_name">ChickDay</string>
+    <string name="chick_day_login_title">欢迎回来</string>
+    <string name="chick_day_login_subtitle">登录后，开启新的一天</string>
+    <string name="chick_day_phone_label">手机号码</string>
+    <string name="chick_day_password_label">密码</string>
+    <string name="chick_day_password_hint">输入任意非空密码</string>
+    <string name="chick_day_login">登录</string>
+    <string name="chick_day_invalid_phone">请输入允许登录的手机号码</string>
+    <string name="chick_day_empty_password">请输入密码</string>
+    <string name="chick_day_storage_error">无法保存或读取登录状态，请检查本地存储后重试</string>
+    <string name="chick_day_tab_open">打开</string>
+    <string name="chick_day_tab_calendar">日历</string>
+    <string name="chick_day_tab_records">打开记录</string>
+    <string name="chick_day_tab_menu">菜单列表</string>
+    <string name="chick_day_open_empty">打开页面</string>
+    <string name="chick_day_open_description">从这里开启新的一天</string>
+    <string name="chick_day_calendar_empty">日历页面</string>
+    <string name="chick_day_calendar_description">这里将展示日历内容</string>
+    <string name="chick_day_records_empty">暂无打开记录</string>
+    <string name="chick_day_records_description">后续的打开记录将在这里展示</string>
+    <string name="chick_day_current_account">当前账号</string>
+    <string name="chick_day_logout">退出登录</string>
+</resources>

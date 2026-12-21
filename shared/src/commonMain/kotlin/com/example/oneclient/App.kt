@@ -1,55 +1,36 @@
 package com.example.oneclient
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
-import com.example.oneclient.core.ui.theme.LocalVirtualCHomeUiSpec
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.oneclient.core.ui.theme.OneClientTheme
-import com.example.oneclient.core.ui.theme.VirtualCHomeUiSpecProvider
-import com.example.oneclient.feature.home.ui.platformSafeDrawingPadding
-import com.example.oneclient.feature.home.DemoViewModel
-import com.example.oneclient.feature.home.createDemoHttpClient
-import com.example.oneclient.navigation.AppNavHost
-import com.example.oneclient.navigation.SystemBackHandler
+import com.example.oneclient.home.HomeScreen
+import com.example.oneclient.login.LoginScreen
+import com.example.oneclient.login.LoginViewModel
+import com.example.oneclient.login.rememberLoginStateStore
 
-/** 全应用入口：TopRemote 三端共用同一份首页、发布订单和订单列表 UI。 */
 @Composable
-fun App(
-    onBrowserTitleChanged: (String) -> Unit = {},
-    systemBackHandler: SystemBackHandler = { _, _ -> },
-    appExitHandler: AppExitHandler? = null,
-) {
+fun App() {
+    val store = rememberLoginStateStore()
+    val viewModel = viewModel { LoginViewModel(store) }
+    val state by viewModel.state.collectAsState()
+
     OneClientTheme {
-        VirtualCHomeUiSpecProvider {
-            Box(modifier = Modifier.fillMaxSize()) {
-                Image(
-                    painter = LocalVirtualCHomeUiSpec.current.assets.homeBackground,
-                    contentDescription = null,
-                    modifier = Modifier.matchParentSize(),
-                    contentScale = ContentScale.FillBounds,
-                )
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .platformSafeDrawingPadding(),
-                ) {
-                    AppNavHost(
-                        onBrowserTitleChanged = onBrowserTitleChanged,
-                        systemBackHandler = systemBackHandler,
-                        appExitHandler = appExitHandler,
-                    )
-//                    TestHomeScreen(viewModel {
-//                        DemoViewModel(AppGraph.examples, AppGraph.prefs, createDemoHttpClient())
-//                    })
-                }
-            }
-//            RemoteServiceApp(
-//                viewModel = viewModel { RemoteServiceViewModel(AppGraph.orders) },
-//                systemBackHandler = systemBackHandler,
-//            )
+        val phoneNumber = state.loggedInPhoneNumber
+        if (phoneNumber == null) {
+            LoginScreen(
+                state = state,
+                onPhoneNumberChanged = viewModel::updatePhoneNumber,
+                onPasswordChanged = viewModel::updatePassword,
+                onLogin = viewModel::login,
+            )
+        } else {
+            HomeScreen(
+                phoneNumber = phoneNumber,
+                error = state.error,
+                onLogout = viewModel::logout,
+            )
         }
     }
 }
