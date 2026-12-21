@@ -2,27 +2,21 @@ package com.example.oneclient.home
 
 import androidx.compose.runtime.Composable
 import kotlinx.browser.document
-import kotlinx.browser.window
 import org.w3c.dom.HTMLInputElement
+import org.w3c.files.File
 
-private fun uploadImage(file: dynamic, onDone: (String) -> Unit) {
-    val uploader = window.asDynamic().chickDayUploadImage
-    if (uploader == null) {
-        onDone("")
-        return
-    }
-    val urlBuilder = window.asDynamic().chickDayImageUrl
-    val completed: (dynamic) -> Unit = { name ->
-        val url = if (name != null && (name as String).isNotEmpty() && urlBuilder != null) {
-            (urlBuilder(name) as String)
-        } else {
-            ""
+private fun uploadImage(file: File, onDone: (String) -> Unit): Boolean = js(
+    """(() => {
+        if (typeof window.chickDayUploadImage !== 'function') {
+            onDone('');
+            return false;
         }
-        onDone(url)
-    }
-    val promise = uploader(file)
-    promise.asDynamic().then(completed, { _: dynamic -> onDone("") })
-}
+        Promise.resolve(window.chickDayUploadImage(file)).then(name => {
+            onDone(name && typeof window.chickDayImageUrl === 'function' ? window.chickDayImageUrl(name) : '');
+        }).catch(() => onDone(''));
+        return true;
+    })()""",
+)
 
 @Composable
 actual fun rememberImagePicker(onImageSelected: (ImageSelection) -> Unit): () -> Unit {

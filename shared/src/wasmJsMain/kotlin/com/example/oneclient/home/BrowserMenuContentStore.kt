@@ -2,12 +2,21 @@ package com.example.oneclient.home
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import kotlinx.browser.window
+private fun menuHeading(): String = js("window.chickDayMenuText?.heading || ''")
+private fun menuOrders(): String = js("window.chickDayMenuText?.orders || ''")
+private fun menuNotification(): String = js("window.chickDayMenuText?.notification || ''")
+private fun menuAddItem(): String = js("window.chickDayMenuText?.addItem || ''")
+private fun menuAdd(): String = js("window.chickDayMenuText?.add || ''")
+private fun menuCategoryAll(): String = js("window.chickDayMenuText?.categoryAll || ''")
+private fun menuCategoryHot(): String = js("window.chickDayMenuText?.categoryHot || ''")
+private fun menuCategoryCold(): String = js("window.chickDayMenuText?.categoryCold || ''")
 
-private fun dishCount(): Int = (window.asDynamic().chickDayDishCount() as? String)?.toIntOrNull() ?: 0
+private fun dishCount(): Int = js("Number(window.chickDayDishCount())")
 
-private fun dishField(index: Int, field: String): String =
-    (window.asDynamic().chickDayDishField(index, field) as? String) ?: ""
+private fun dishField(index: Int, field: String): String = js("window.chickDayDishField(index, field) || ''")
+
+private fun addDishJs(name: String, price: String, description: String, ingredients: String, seasoning: String, steps: String, image: String, category: String): Boolean =
+    js("(window.chickDayAddDish(name, price, description, ingredients, seasoning, steps, image, category), true)")
 
 private fun readDishes(): List<Dish> {
     val count = dishCount()
@@ -31,22 +40,13 @@ private fun readDishes(): List<Dish> {
 
 private class BrowserMenuContentStore : MenuContentStore {
     override fun read(): MenuContent = MenuContent(
-        heading = js("window.chickDayMenuText?.heading || ''"),
-        orders = js("window.chickDayMenuText?.orders || ''"),
-        notification = js("window.chickDayMenuText?.notification || ''"),
-        addItem = js("window.chickDayMenuText?.addItem || ''"),
-        add = js("window.chickDayMenuText?.add || ''"),
-        categoryAll = js("window.chickDayMenuText?.categoryAll || ''"),
-        categoryHot = js("window.chickDayMenuText?.categoryHot || ''"),
-        categoryCold = js("window.chickDayMenuText?.categoryCold || ''"),
+        heading = menuHeading(), orders = menuOrders(), notification = menuNotification(), addItem = menuAddItem(),
+        add = menuAdd(), categoryAll = menuCategoryAll(), categoryHot = menuCategoryHot(), categoryCold = menuCategoryCold(),
         dishes = readDishes(),
     )
 
     override fun addDish(dish: Dish) {
-        window.asDynamic().chickDayAddDish(
-            dish.name, dish.price, dish.description, dish.ingredients,
-            dish.seasoning, dish.steps, dish.image, dish.category,
-        )
+        addDishJs(dish.name, dish.price, dish.description, dish.ingredients, dish.seasoning, dish.steps, dish.image, dish.category)
     }
 }
 
