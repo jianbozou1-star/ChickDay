@@ -13,6 +13,7 @@
     <string name="chick_day_tab_calendar">日历</string>
     <string name="chick_day_tab_records">打卡记录</string>
     <string name="chick_day_tab_menu">菜单列表</string>
+    <string name="chick_day_check_in_title">每日打卡</string>
     <string name="chick_day_open_empty">打卡页面</string>
     <string name="chick_day_open_description">从这里开启新的一天</string>
     <string name="chick_day_calendar_empty">日历页面</string>
@@ -21,4 +22,11 @@
     <string name="chick_day_records_description">后续的打卡记录将在这里展示</string>
     <string name="chick_day_current_account">当前账号</string>
     <string name="chick_day_logout">退出登录</string>
+    <string name="chick_day_check_in_greeting">新的一天，记得打卡哦~</string>
+    <string name="chick_day_check_in_message">今天也要加油呀</string>
+    <string name="chick_day_check_in_now">立即打卡</string>
+    <string name="chick_day_checked_in">今日已打卡</string>
+    <string name="chick_day_streak_count">连续打卡</string>
+    <string name="chick_day_total_count">累计打卡</string>
+    <string name="chick_day_check_in_reminder">每日打卡提醒</string>
 </resources>
