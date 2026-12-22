@@ -13,6 +13,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.example.oneclient.core.ui.res.*
 import com.example.oneclient.core.ui.theme.CheckInCalendarColors
+import com.example.oneclient.core.ui.theme.TabTextStyle
 import com.example.oneclient.login.LoginError
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -57,7 +58,7 @@ fun HomeScreen(
                         selected = selectedTab == tab,
                         onClick = { selectedTabIndex = tabs.indexOf(tab) },
                         icon = { Icon(painterResource(tab.iconResource), contentDescription = null) },
-                        label = { Text(stringResource(tab.labelResource)) },
+                        label = { Text(stringResource(tab.labelResource), style = TabTextStyle) },
                     )
                 }
             }

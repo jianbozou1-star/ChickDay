@@ -40,6 +40,8 @@ import com.example.oneclient.core.ui.res.chick_day_menu_account
 import com.example.oneclient.core.ui.res.chick_day_menu_no_dish
 import com.example.oneclient.core.ui.res.chick_day_storage_error
 import com.example.oneclient.core.ui.theme.Dimens
+import com.example.oneclient.core.ui.theme.BodyTextStyle
+import com.example.oneclient.core.ui.theme.DetailTextStyle
 import com.example.oneclient.core.ui.theme.MenuColors
 import com.example.oneclient.core.ui.theme.MenuDimens
 import com.example.oneclient.login.LoginError
@@ -191,10 +193,10 @@ private fun MenuItemCard(dish: Dish, addLabel: String) {
                     Text(addLabel, maxLines = 1)
                 }
             }
-            Text(dish.description, style = MaterialTheme.typography.titleMedium)
-            Text(dish.ingredients, modifier = Modifier.padding(top = Dimens.spaceSm), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(dish.seasoning, modifier = Modifier.padding(top = Dimens.spaceSm), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(dish.steps, modifier = Modifier.padding(top = Dimens.spaceSm), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(dish.description, style = BodyTextStyle)
+            Text(dish.ingredients, modifier = Modifier.padding(top = Dimens.spaceSm), color = MaterialTheme.colorScheme.onSurfaceVariant, style = DetailTextStyle)
+            Text(dish.seasoning, modifier = Modifier.padding(top = Dimens.spaceSm), color = MaterialTheme.colorScheme.onSurfaceVariant, style = DetailTextStyle)
+            Text(dish.steps, modifier = Modifier.padding(top = Dimens.spaceSm), color = MaterialTheme.colorScheme.onSurfaceVariant, style = DetailTextStyle)
         }
     }
 }

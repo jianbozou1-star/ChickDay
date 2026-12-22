@@ -6,6 +6,25 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 
+/** 首页标题栏字体样式。 */
+val HomeTitleBarTextStyle = TextStyle(
+    fontSize = 16.sp,
+)
+
+/** 统一详情描述字体样式。 */
+val DetailTextStyle = TextStyle(
+    fontSize = 12.sp,
+)
+
+/** Tab 字体样式。 */
+val TabTextStyle = Typography().labelLarge.copy(fontSize = 14.sp)
+
+/** 正文字体样式。 */
+val BodyTextStyle = Typography().bodyLarge.copy(fontSize = 14.sp)
+
+/** 按钮字体样式。 */
+val ButtonTextStyle = Typography().labelLarge.copy(fontSize = 14.sp)
+
 interface VirtualCHomeTypographySpec {
     val title: TextStyle
     val heading: TextStyle
@@ -53,8 +72,13 @@ val AppTypography = Typography(
     headlineMedium = Typography().headlineMedium.copy(fontWeight = FontWeight.Bold),
     // 数字/强调
     titleLarge = Typography().titleLarge.copy(fontWeight = FontWeight.SemiBold),
+    // 标题
+    titleMedium = Typography().titleMedium.copy(fontSize = 16.sp),
+    // Tab 与按钮
+    labelLarge = ButtonTextStyle,
     // 正文
-    bodyMedium = Typography().bodyMedium,
+    bodyLarge = BodyTextStyle,
+    bodyMedium = Typography().bodyMedium.copy(fontSize = 14.sp),
     // 辅助说明
     labelSmall = Typography().labelSmall.copy(textAlign = TextAlign.Center),
 )

@@ -7,6 +7,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.example.oneclient.core.ui.theme.HomeTitleBarTextStyle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -18,7 +19,7 @@ internal fun HomeTitleBar(
     titleContentColor: Color = MaterialTheme.colorScheme.onSurface,
 ) {
     CenterAlignedTopAppBar(
-        title = { Text(stringResource(titleResource), style = MaterialTheme.typography.titleMedium) },
+        title = { Text(stringResource(titleResource), style = HomeTitleBarTextStyle) },
         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
             containerColor = containerColor,
             titleContentColor = titleContentColor,
