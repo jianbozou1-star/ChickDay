@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import com.example.oneclient.core.ui.res.Res
 import com.example.oneclient.core.ui.res.chick_day_logout
+import com.example.oneclient.core.ui.res.chick_day_guest
 import com.example.oneclient.core.ui.res.chick_day_menu_account
 import com.example.oneclient.core.ui.res.chick_day_menu_no_dish
 import com.example.oneclient.core.ui.res.chick_day_storage_error
@@ -54,7 +55,7 @@ private enum class MenuCategory {
 @Composable
 internal fun MenuPage(
     paddingValues: PaddingValues,
-    phoneNumber: String,
+    phoneNumber: String?,
     error: LoginError?,
     onLogout: () -> Unit,
     onAddDish: () -> Unit,
@@ -202,7 +203,7 @@ private fun MenuItemCard(dish: Dish, addLabel: String) {
 }
 
 @Composable
-private fun MenuAccountCard(phoneNumber: String, error: LoginError?, onLogout: () -> Unit) {
+private fun MenuAccountCard(phoneNumber: String?, error: LoginError?, onLogout: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MenuColors.panel),
@@ -213,7 +214,10 @@ private fun MenuAccountCard(phoneNumber: String, error: LoginError?, onLogout: (
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(stringResource(Res.string.chick_day_menu_account, phoneNumber), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    stringResource(Res.string.chick_day_menu_account, phoneNumber ?: stringResource(Res.string.chick_day_guest)),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 error?.let { Text(stringResource(Res.string.chick_day_storage_error), color = MaterialTheme.colorScheme.error) }
             }
             TextButton(onClick = onLogout) {

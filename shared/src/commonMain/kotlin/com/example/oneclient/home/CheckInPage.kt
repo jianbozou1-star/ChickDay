@@ -29,7 +29,12 @@ import com.example.oneclient.core.ui.theme.Dimens
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-internal fun CheckInPage(paddingValues: PaddingValues, store: CheckInRecordStore) {
+internal fun CheckInPage(
+    paddingValues: PaddingValues,
+    store: CheckInRecordStore,
+    isLoggedIn: Boolean,
+    onRequireLogin: () -> Unit,
+) {
     var records by remember { mutableStateOf(store.readRecords()) }
     val now = currentCheckInTime()
     val checkedInToday = records.any { it.date == now.date }
@@ -48,7 +53,9 @@ internal fun CheckInPage(paddingValues: PaddingValues, store: CheckInRecordStore
         }
         Button(
             onClick = {
-                if (!checkedInToday) {
+                if (!isLoggedIn) {
+                    onRequireLogin()
+                } else if (!checkedInToday) {
                     val current = currentCheckInTime()
                     val record = CheckInRecord(current.date, current.time)
                     store.addRecord(record)

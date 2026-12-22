@@ -33,14 +33,15 @@ private enum class HomeTab(
 
 @Composable
 fun HomeScreen(
-    phoneNumber: String,
+    phoneNumber: String?,
     error: LoginError?,
     onLogout: () -> Unit,
+    onRequireLogin: () -> Unit,
     checkInRecordStore: CheckInRecordStore,
 ) {
     val tabs = HomeTab.entries
-    var selectedTabIndex by rememberSaveable(phoneNumber) { mutableIntStateOf(0) }
-    var showDishEditor by rememberSaveable(phoneNumber) { mutableStateOf(false) }
+    var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
+    var showDishEditor by rememberSaveable { mutableStateOf(false) }
     val selectedTab = tabs[selectedTabIndex]
 
     Scaffold(
@@ -65,13 +66,15 @@ fun HomeScreen(
         },
     ) { paddingValues ->
         when (selectedTab) {
-            HomeTab.CheckIn -> CheckInPage(paddingValues, checkInRecordStore)
+            HomeTab.CheckIn -> CheckInPage(paddingValues, checkInRecordStore, isLoggedIn = phoneNumber != null, onRequireLogin = onRequireLogin)
             HomeTab.Calendar -> CalendarPage(paddingValues, checkInRecordStore)
             HomeTab.Records -> RecordsPage(paddingValues, checkInRecordStore)
             HomeTab.Menu -> if (showDishEditor) {
                 DishEditorPage(paddingValues, onBack = { showDishEditor = false })
             } else {
-                MenuPage(paddingValues, phoneNumber, error, onLogout, onAddDish = { showDishEditor = true })
+                MenuPage(paddingValues, phoneNumber, error, onLogout, onAddDish = {
+                    if (phoneNumber == null) onRequireLogin() else showDishEditor = true
+                })
             }
         }
     }
